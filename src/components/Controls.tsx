@@ -102,13 +102,10 @@ export function Controls() {
   useMotion(reduced);
   return (
     <>
-      <a
-        className="monogram"
-        aria-label={wedding.monogram.join(" ") + " — Back to the beginning"}
-        href="#arrival"
-      >
+      <a className="monogram" href="#arrival">
         <span>{wedding.monogram[0]}</span>
         <span>{wedding.monogram[1]}</span>
+        <span className="destination"> — Back to the beginning</span>
       </a>
       <div className="switches">
         {wedding.music && <Music />}

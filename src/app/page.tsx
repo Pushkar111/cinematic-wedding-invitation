@@ -28,7 +28,7 @@ export default function Invitation() {
                   <path
                     className="wake"
                     pathLength="1"
-                    vectorEffect="non-scaling-stroke"
+                    strokeWidth=".28"
                     stroke="currentColor"
                     d="M50 110H0V50A50 50 0 0 1 100 50V110Z"
                   />

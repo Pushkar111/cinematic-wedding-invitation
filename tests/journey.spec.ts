@@ -1,6 +1,18 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { wedding } from "../src/config/wedding";
+test("direct links settle on the requested chapter after motion initializes", async ({
+  page,
+}) => {
+  await page.goto("/#story");
+  await page.evaluate(() => document.fonts.ready);
+  await expect(page.locator("#story h2")).toBeInViewport();
+  await expect(page.locator(".framed path").first()).toHaveCSS(
+    "stroke-dashoffset",
+    "0px",
+  );
+  await expect(page.locator("#story h2")).toBeInViewport();
+});
 test("opening, live motion changes, navigation and every event", async ({
   page,
 }) => {

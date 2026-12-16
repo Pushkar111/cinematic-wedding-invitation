@@ -260,7 +260,7 @@ section:not(.arrival) {
   color: #eadabe;
 }
 @media (prefers-reduced-motion: no-preference) {
-  html:not([data-motion="reduced"]) {
+  html[data-navigating]:not([data-motion="reduced"]) {
     scroll-behavior: smooth;
   }
 }

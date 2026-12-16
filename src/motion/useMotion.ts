@@ -11,6 +11,17 @@ const timing = {
 
 export function useMotion(reduced: boolean) {
   useEffect(() => {
+    // Let deep links settle before enabling smooth anchor navigation.
+    const enable = () => {
+      document.documentElement.dataset.navigating = "true";
+    };
+    document.addEventListener("click", enable, { capture: true, once: true });
+    return () => {
+      document.removeEventListener("click", enable, true);
+      delete document.documentElement.dataset.navigating;
+    };
+  }, []);
+  useEffect(() => {
     const doc = document.documentElement;
     doc.dataset.motion = reduced ? "reduced" : "system";
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");

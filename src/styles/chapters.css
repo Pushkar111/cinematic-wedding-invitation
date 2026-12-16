@@ -245,7 +245,13 @@
   margin-top: 22px;
 }
 #finale {
-  padding: 14px 6vw max(4rem, env(safe-area-inset-bottom));
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: max(96px, env(safe-area-inset-top)) 6vw
+    max(4rem, env(safe-area-inset-bottom));
 }
 .swans {
   margin: 0 auto 36px;
@@ -298,7 +304,7 @@
     display: block;
   }
   .event-art {
-    min-height: min(27svh, 65vw, 330px);
+    min-height: min(24svh, 62vw, 330px);
   }
   .occasion img {
     object-position: center 59%;

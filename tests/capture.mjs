@@ -22,7 +22,7 @@ try {
     const page = await browser.newPage({ viewport: { width, height } });
     await page.goto(url);
     await page.evaluate(() => document.fonts.ready);
-    await page.waitForTimeout(1700);
+    await page.waitForTimeout(4100);
     await shot(page, "arrival-" + width);
     await page.close();
   }
@@ -47,7 +47,7 @@ try {
     }).observe({ type: "event", durationThreshold: 16, buffered: true });
   });
   await page.locator(".open").tap();
-  await page.waitForTimeout(280);
+  await page.waitForTimeout(150);
   await shot(page, "crossing");
   await page.waitForTimeout(1300);
   await shot(page, "story");

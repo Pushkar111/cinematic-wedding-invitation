@@ -32,6 +32,10 @@ The links below pin the actual source trees inspected for *The night crossing*. 
 - [OpenAI playwright-interactive](https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/playwright-interactive/SKILL.md) · Apache-2.0 per adjacent LICENSE.txt. When changing guest-facing behavior, list the control, expected state and visible evidence. Exercise it with ordinary input, inspect the viewport and separately measure fit. Include failure cases and restore the original state of reversible controls. Adapt the browser workflow to the project's test harness without modifying global agent settings.
 - [Microsoft Playwright](https://github.com/microsoft/playwright/tree/63ea496f9895a45a9355ba1248ceb4c179a9edf3) · Apache-2.0. Implementation reference for browser projects, emulation, retrying assertions and videos in `docs/src`. Also reviewed `packages/playwright-core/src/tools/skills/playwright-cli/SKILL.md` and its video recording reference. For new captures match video dimensions to the viewport and await context closure. Label device emulation accurately. The upstream checkout is a development revision. Use the project lockfile for test binaries.
 
+## Local handoff
+
+[Invitation review](../.agents/skills/invitation-review/SKILL.md) is a project-authored, text-only procedure versioned with this repository. Use it after replacing names, art, ceremonies, language, motion or reply settings. It has no independent installer, external skill dependencies or separate license.
+
 ## Maintenance and review boundary
 
 The OpenAI [latest model guide](https://developers.openai.com/api/docs/guides/latest-model) showed GPT-6.3 Astra during review. [Rethinking skills and prompts for GPT-6 Astra](https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra) is dated September 11, 2026. Both are web documentation under the publisher's terms. Consult when changing agent workflows. Keep recurring constraints in AGENTS.md, route specific work to the relevant document and define completion through evidence. No model API or key is needed by the invitation.

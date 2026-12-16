@@ -8,7 +8,7 @@
 - [x] Invitation and configurable guest information
 - [x] Cinematic scenes and sound
 - [x] Mobile and integration pass
-- [ ] Browser tests and evidence
-- [ ] Independent critique and performance measurements
-- [ ] Refine, document, commit and deliver
+- [x] Browser tests and evidence
+- [x] Independent critique and performance measurements
+- [x] Refine, document, commit and deliver
 - [ ] Private GitHub remote (GitHub integration denied creation, HTTP 403)

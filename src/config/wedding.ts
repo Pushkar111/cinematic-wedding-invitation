@@ -153,7 +153,15 @@ export const wedding: Wedding = {
       color: "#172949",
     },
   ],
-  gallery: [walk, tea, hands, courtyard],
+  gallery: [
+    painting("lane", "Anaya and Kabir in a lane filled with bougainvillea"),
+    painting("lotus", "Lamps drift between the pink lotus flowers at dusk"),
+    painting(
+      "letter",
+      "A letter sealed with a flower next to a camera and teacup",
+    ),
+    painting("dance", "A dance on a terrace above the city lights"),
+  ],
   rsvp: {
     endpoint: process.env.NEXT_PUBLIC_RSVP_ENDPOINT || "",
     maxGuests: 5,

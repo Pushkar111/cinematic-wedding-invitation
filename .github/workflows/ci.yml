@@ -1,0 +1,27 @@
+name: Verify invitation
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium webkit firefox
+      - run: npm test
+      - name: Check configured delivery against intercepted responses
+        env:
+          NEXT_PUBLIC_RSVP_ENDPOINT: /test-rsvp
+        run: |
+          npm run build
+          npm test -- tests/response.spec.ts --project=chromium
+

@@ -1,0 +1,52 @@
+Default production build, Playwright
+✓   1 [chromium] › tests/guests.spec.ts:6:1 › calendar download includes each ceremony at its actual instant (141ms)
+✓   2 [chromium] › tests/journey.spec.ts:4:1 › direct links settle on the requested chapter after motion initializes (917ms)
+✓   3 [chromium] › tests/guests.spec.ts:52:1 › countdown crosses the wedding instant without going negative (2.3s)
+✓   5 [chromium] › tests/guests.spec.ts:74:1 › sharing without Web Share includes WhatsApp and manual copy when permission is denied (701ms)
+✓   4 [chromium] › tests/journey.spec.ts:16:1 › opening, live motion changes, navigation and every event (2.7s)
+✓   6 [chromium] › tests/guests.spec.ts:118:1 › native share and successful clipboard write deliver the same invitation URL (760ms)
+✓   8 [chromium] › tests/guests.spec.ts:154:3 › without scripting › guests can still find the schedule, maps, calendar and reply instructions (521ms)
+✓   7 [chromium] › tests/journey.spec.ts:51:1 › keyboard and drag change gallery views, Escape restores focus (1.2s)
+✓   9 [chromium] › tests/response.spec.ts:10:1 › the first invalid RSVP field receives focus and explains the problem (861ms)
+✓  10 [chromium] › tests/journey.spec.ts:81:1 › short landscape, phone and desktop layouts keep controls in reach (1.2s)
+✓  11 [chromium] › tests/response.spec.ts:29:1 › private draft survives an edit, switches from attending to declining and never submits (1.3s)
+-  13 [chromium] › tests/response.spec.ts:84:1 › delivery needs confirmation and failed attempts preserve the draft
+✓  12 [chromium] › tests/journey.spec.ts:106:1 › skip bypasses the story while GSAP loads (960ms)
+✓  15 [webkit] › tests/guests.spec.ts:6:1 › calendar download includes each ceremony at its actual instant (114ms)
+✓  16 [webkit] › tests/guests.spec.ts:52:1 › countdown crosses the wedding instant without going negative (2.1s)
+✓  14 [chromium] › tests/journey.spec.ts:112:1 › blocked audio recovers without autoplay (3.2s)
+✓  17 [webkit] › tests/guests.spec.ts:74:1 › sharing without Web Share includes WhatsApp and manual copy when permission is denied (1.2s)
+✓  19 [webkit] › tests/guests.spec.ts:118:1 › native share and successful clipboard write deliver the same invitation URL (1.2s)
+✓  20 [webkit] › tests/guests.spec.ts:154:3 › without scripting › guests can still find the schedule, maps, calendar and reply instructions (984ms)
+✓  18 [chromium] › tests/journey.spec.ts:131:1 › axe checks the document and open guest dialogs (3.1s)
+✓  21 [webkit] › tests/journey.spec.ts:4:1 › direct links settle on the requested chapter after motion initializes (804ms)
+✓  22 [webkit] › tests/response.spec.ts:10:1 › the first invalid RSVP field receives focus and explains the problem (1.6s)
+✓  24 [webkit] › tests/response.spec.ts:29:1 › private draft survives an edit, switches from attending to declining and never submits (1.5s)
+✓  23 [webkit] › tests/journey.spec.ts:16:1 › opening, live motion changes, navigation and every event (3.4s)
+-  25 [webkit] › tests/response.spec.ts:84:1 › delivery needs confirmation and failed attempts preserve the draft
+✓  27 [firefox] › tests/guests.spec.ts:6:1 › calendar download includes each ceremony at its actual instant (133ms)
+✓  26 [webkit] › tests/journey.spec.ts:51:1 › keyboard and drag change gallery views, Escape restores focus (1.5s)
+✓  29 [webkit] › tests/journey.spec.ts:81:1 › short landscape, phone and desktop layouts keep controls in reach (2.8s)
+✓  28 [firefox] › tests/guests.spec.ts:52:1 › countdown crosses the wedding instant without going negative (3.2s)
+✓  30 [webkit] › tests/journey.spec.ts:106:1 › skip bypasses the story while GSAP loads (899ms)
+✓  31 [firefox] › tests/guests.spec.ts:74:1 › sharing without Web Share includes WhatsApp and manual copy when permission is denied (1.6s)
+✓  33 [firefox] › tests/guests.spec.ts:118:1 › native share and successful clipboard write deliver the same invitation URL (1.4s)
+✓  32 [webkit] › tests/journey.spec.ts:112:1 › blocked audio recovers without autoplay (2.9s)
+-  35 [webkit] › tests/journey.spec.ts:131:1 › axe checks the document and open guest dialogs
+✓  34 [firefox] › tests/guests.spec.ts:154:3 › without scripting › guests can still find the schedule, maps, calendar and reply instructions (900ms)
+✓  36 [firefox] › tests/response.spec.ts:10:1 › the first invalid RSVP field receives focus and explains the problem (1.2s)
+✓  37 [firefox] › tests/journey.spec.ts:4:1 › direct links settle on the requested chapter after motion initializes (2.5s)
+✓  38 [firefox] › tests/response.spec.ts:29:1 › private draft survives an edit, switches from attending to declining and never submits (2.5s)
+-  40 [firefox] › tests/response.spec.ts:84:1 › delivery needs confirmation and failed attempts preserve the draft
+✓  39 [firefox] › tests/journey.spec.ts:16:1 › opening, live motion changes, navigation and every event (2.5s)
+✓  41 [firefox] › tests/journey.spec.ts:51:1 › keyboard and drag change gallery views, Escape restores focus (1.0s)
+✓  42 [firefox] › tests/journey.spec.ts:81:1 › short landscape, phone and desktop layouts keep controls in reach (1.4s)
+✓  43 [firefox] › tests/journey.spec.ts:106:1 › skip bypasses the story while GSAP loads (867ms)
+✓  44 [firefox] › tests/journey.spec.ts:112:1 › blocked audio recovers without autoplay (3.1s)
+-  45 [firefox] › tests/journey.spec.ts:131:1 › axe checks the document and open guest dialogs
+40 passed, 5 skipped
+
+Configured production build, intercepted POST tests only
+✓  11 [chromium] › tests/response.spec.ts:84:1 › delivery needs confirmation and failed attempts preserve the draft (981ms)
+✓  24 [webkit] › tests/response.spec.ts:84:1 › delivery needs confirmation and failed attempts preserve the draft (1.6s)
+✓  41 [firefox] › tests/response.spec.ts:84:1 › delivery needs confirmation and failed attempts preserve the draft (1.6s)

@@ -17,6 +17,13 @@ jobs:
       - run: npm run typecheck
       - run: npm run build
       - run: npx playwright install --with-deps chromium webkit firefox
+      - name: Provide an audio sink for headless playback
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pulseaudio
+          pulseaudio --start --exit-idle-time=-1
+          pactl load-module module-null-sink sink_name=invitation
+          pactl set-default-sink invitation
       - run: npm test
       - name: Check configured delivery against intercepted responses
         env:

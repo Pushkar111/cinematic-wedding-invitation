@@ -95,6 +95,15 @@
   position: relative;
   text-shadow: 0 2px 16px #02102480;
 }
+html:is(:lang(gu), :lang(hi)) h1:not(.long) {
+  font-size: min(8.2vw, 11.4svh);
+  line-height: 1.24;
+}
+@media (max-aspect-ratio: 9/10) {
+  html:is(:lang(gu), :lang(hi)) h1:not(.long) {
+    font-size: min(16vw, 7.25svh);
+  }
+}
 .dedication .lotus {
   width: clamp(128px, 18svh, 192px);
   margin-bottom: 1.6svh;
@@ -147,7 +156,15 @@ h1 .amp {
   padding: clamp(13px, 1.8svh, 20px) clamp(24px, 3.7svh, 40px);
   box-shadow: 0 3px 18px #04132f50;
 }
+.open .flap {
+  transform-origin: 50% 3px;
+  transition: transform 0.35s var(--ease);
+}
+.open:is(:hover, :focus-visible, :active) .flap {
+  transform: scaleY(-1);
+}
 .open svg {
+  overflow: visible;
   color: var(--gold);
 }
 .open:hover,

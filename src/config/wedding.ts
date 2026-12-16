@@ -175,6 +175,46 @@ export const wedding: Wedding = {
   },
 };
 
+const chapters = {
+  en: {
+    wedding: "The wedding of",
+    open: "Open invitation",
+    skip: "Skip intro",
+    story: "Our story",
+    events: "Celebrations",
+    gallery: "Our gallery",
+    love: "With love,",
+    back: "Back to the lake",
+    map: "Directions",
+    dress: "Dress code",
+  },
+  hi: {
+    wedding: "शुभ विवाह",
+    open: "निमंत्रण खोलें",
+    skip: "कार्यक्रम देखें",
+    story: "हमारी कहानी",
+    events: "विवाह उत्सव",
+    gallery: "हमारी यादें",
+    love: "सप्रेम,",
+    back: "झील पर लौटें",
+    map: "रास्ता देखें",
+    dress: "परिधान",
+  },
+  gu: {
+    wedding: "શુભ લગ્ન",
+    open: "આમંત્રણ ખોલો",
+    skip: "કાર્યક્રમ જુઓ",
+    story: "અમારી વાર્તા",
+    events: "લગ્નોત્સવ",
+    gallery: "અમારી યાદો",
+    love: "સ્નેહસહ,",
+    back: "સરોવર પર પાછા જાઓ",
+    map: "રસ્તો જુઓ",
+    dress: "પહેરવેશ",
+  },
+};
+export const labels = chapters[wedding.language];
+
 export function localDate(
   iso: string,
   options: Intl.DateTimeFormatOptions = {

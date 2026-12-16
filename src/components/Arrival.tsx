@@ -1,9 +1,14 @@
-import { localDate, wedding } from "@/config/wedding";
+import { localDate, wedding, labels } from "@/config/wedding";
 import { Lotus, Names } from "./Marks";
 
 export function Arrival() {
   return (
-    <section className="arrival" id="arrival" aria-label="Wedding invitation">
+    <section
+      tabIndex={-1}
+      className="arrival"
+      id="arrival"
+      aria-label="Wedding invitation"
+    >
       <div className="lake">
         <picture>
           <source
@@ -29,10 +34,10 @@ export function Arrival() {
               key={i}
               style={{
                 left:
-                  i < 6
+                  (i < 6
                     ? 26 + i * 9
-                    : (i % 2 === 0 ? 8 : 79) + ((i * 7) % 14) + "%",
-                top: i < 6 ? 4 + ((i * 17) % 9) : 14 + ((i * 17) % 39) + "%",
+                    : (i % 2 === 0 ? 7 : 79) + ((i * 5) % 13)) + "%",
+                top: (i < 6 ? 4 + ((i * 17) % 9) : 14 + ((i * 17) % 39)) + "%",
                 animationDelay: -(i % 7) * 0.71 + "s",
               }}
             />
@@ -53,7 +58,7 @@ export function Arrival() {
       </div>
       <div className="dedication">
         <Lotus />
-        <p className="kicker">The wedding of</p>
+        <p className="kicker">{labels.wedding}</p>
         <h1
           className={
             Math.max(
@@ -84,13 +89,14 @@ export function Arrival() {
             strokeLinejoin="round"
           >
             <rect x="1" y="2" rx="1" width="24" height="17" />
-            <path d="m2 3 11 8L24 3M2 18l8-9m6 0 8 9" />
+            <path className="flap" d="m2 3 11 8L24 3" />
+            <path d="M2 18l8-9m6 0 8 9" />
           </svg>
-          Open invitation
+          {labels.open}
         </a>
       </div>
       <a className="skip" href="#events">
-        Skip intro <span aria-hidden="true">→</span>
+        {labels.skip} <span aria-hidden="true">→</span>
       </a>
     </section>
   );

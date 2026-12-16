@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
-import { type Celebration, wedding, localDate } from "@/config/wedding";
+import { type Celebration, wedding, localDate, labels } from "@/config/wedding";
 
 function EventDetails({ item }: { item: Celebration }) {
   const { title, start, end, art, description, dress, venue, color } = item;
@@ -42,7 +42,11 @@ function EventDetails({ item }: { item: Celebration }) {
           <br />
           {venue.address}
         </address>
-        {dress && <p>Dress code · {dress}</p>}
+        {dress && (
+          <p>
+            {labels.dress} · {dress}
+          </p>
+        )}
         <a
           className="action"
           target="_blank"
@@ -61,7 +65,7 @@ function EventDetails({ item }: { item: Celebration }) {
             <path d="M9 20S2 13 2 8a7 7 0 1114 0c0 5-7 12-7 12Z" />
             <circle cx="9" cy="8" r="2.3" />
           </svg>
-          Directions
+          {labels.map}
         </a>
       </div>
     </article>
@@ -96,7 +100,7 @@ export function Events() {
   }, []);
   return (
     <section ref={events} id="events" tabIndex={-1}>
-      <h2>Celebrations</h2>
+      <h2>{labels.events}</h2>
       <div
         className="event-pick"
         role="group"

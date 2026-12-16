@@ -188,7 +188,7 @@ export function Response() {
   }
 
   return (
-    <section id="rsvp" aria-labelledby="reply-heading">
+    <section tabIndex={-1} id="rsvp" aria-labelledby="reply-heading">
       <div className="reply-wrap">
         <p className="kicker">RSVP</p>
         <h2 id="reply-heading">Will you join us?</h2>

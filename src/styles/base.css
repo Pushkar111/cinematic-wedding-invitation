@@ -96,6 +96,9 @@ a {
   outline-offset: 4px;
   box-shadow: 0 0 0 6px #1c3447;
 }
+main :is(input, button, a, textarea, select) {
+  scroll-margin-top: 100px;
+}
 section[tabindex="-1"]:focus {
   outline: 0;
   box-shadow: none;

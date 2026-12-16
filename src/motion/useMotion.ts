@@ -16,15 +16,17 @@ export function useMotion(reduced: boolean) {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (reduced) return;
     let disposed = false;
+    let generation = 0;
     let cleanup = () => {};
     async function mount() {
+      const request = ++generation;
       cleanup();
       if (media.matches || disposed) return;
       const [{ gsap }, { ScrollTrigger }] = await Promise.all([
         import("gsap"),
         import("gsap/ScrollTrigger"),
       ]);
-      if (disposed || media.matches) return;
+      if (disposed || media.matches || request !== generation) return;
       gsap.registerPlugin(ScrollTrigger);
       const cover = document.querySelector<HTMLElement>(".arrival")!;
       const small = () => window.innerWidth < 760;
@@ -42,7 +44,7 @@ export function useMotion(reduced: boolean) {
             )
             .from(
               ".dedication .name",
-              { xPercent: (i) => (i ? 5 : -5), opacity: 0.48, stagger: 0.12 },
+              { xPercent: (i) => (i ? 5 : -5), opacity: 0.76, stagger: 0.12 },
               "arrival",
             )
             .from(
@@ -50,7 +52,7 @@ export function useMotion(reduced: boolean) {
               { scale: 0.78, opacity: 0, rotate: -9 },
               "arrival+=.18",
             )
-            .from(".dateline", { y: 8, opacity: 0.35 }, "arrival+=.35");
+            .from(".dateline", { y: 8, opacity: 0.8 }, "arrival+=.35");
         }
         gsap
           .timeline({
@@ -100,7 +102,7 @@ export function useMotion(reduced: boolean) {
               memory.querySelector(".passage"),
               {
                 y: () => (small() ? 12 : 44),
-                opacity: 0.4,
+                opacity: 0.8,
                 duration: 0.7,
                 ease: timing.settle,
               },
@@ -156,7 +158,10 @@ export function useMotion(reduced: boolean) {
       const observer = new IntersectionObserver(visible);
       observer.observe(cover);
       document.addEventListener("visibilitychange", visible);
+      const layouts = new ResizeObserver(() => ScrollTrigger.refresh());
+      layouts.observe(document.querySelector("main")!);
       cleanup = () => {
+        layouts.disconnect();
         active = false;
         document.removeEventListener("visibilitychange", visible);
         observer.disconnect();

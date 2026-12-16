@@ -32,14 +32,16 @@ function Music() {
   async function toggle() {
     const audio = player.current!;
     setError(false);
-    if (!audio.paused) {
+    if (!audio.paused && !audio.error) {
       audio.pause();
       return;
     }
     try {
       if (audio.error) audio.load();
       await audio.play();
-    } catch {
+    } catch (reason) {
+      if (reason instanceof DOMException && reason.name === "AbortError")
+        return;
       if (!document.hidden) setError(true);
     }
   }
@@ -50,6 +52,11 @@ function Music() {
         src={wedding.music}
         preload="none"
         loop
+        onError={(event) => {
+          event.currentTarget.pause();
+          setPlaying(false);
+          setError(true);
+        }}
         onPlaying={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
       />
@@ -97,7 +104,7 @@ export function Controls() {
     <>
       <a
         className="monogram"
-        aria-label="Back to the beginning"
+        aria-label={wedding.monogram.join(" ") + " — Back to the beginning"}
         href="#arrival"
       >
         <span>{wedding.monogram[0]}</span>

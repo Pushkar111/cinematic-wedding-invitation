@@ -1,4 +1,4 @@
-import { wedding, localDate } from "@/config/wedding";
+import { wedding, localDate, labels } from "@/config/wedding";
 import { Names, Lotus } from "@/components/Marks";
 import { Arrival } from "@/components/Arrival";
 import { Controls } from "@/components/Controls";
@@ -20,7 +20,7 @@ export default function Invitation() {
         <Arrival />
         <section id="story" tabIndex={-1}>
           <Lotus />
-          <h2>Our story</h2>
+          <h2>{labels.story}</h2>
           {wedding.story.map(({ title, memory, art }) => (
             <article className="memory" key={title}>
               <div className="framed">
@@ -74,7 +74,7 @@ export default function Invitation() {
             {ceremony.venue.address}
             <br />
             <a href={ceremony.venue.mapUrl} target="_blank" rel="noreferrer">
-              Get directions ↗
+              {labels.map} ↗
             </a>
           </address>
           <Countdown />
@@ -92,12 +92,12 @@ export default function Invitation() {
               alt="A pair of swans on the moonlit lake"
             />
           </div>
-          <p>With love,</p>
+          <p>{labels.love}</p>
           <h2>
             <Names />
           </h2>
           <a className="text-link" href="#arrival">
-            Back to the lake ↑
+            {labels.back} ↑
           </a>
         </section>
       </main>

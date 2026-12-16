@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import Image from "next/image";
-import { wedding } from "@/config/wedding";
+import { wedding, labels } from "@/config/wedding";
 import { Arrow, Cross } from "./Marks";
 const photos = wedding.gallery;
 
@@ -15,7 +15,7 @@ export function Gallery() {
   if (!photos.length) return null;
   return (
     <section id="gallery" tabIndex={-1}>
-      <h2>Our gallery</h2>
+      <h2>{labels.gallery}</h2>
       <div className="prints">
         {photos.map(({ src, alt }, i) => (
           <a

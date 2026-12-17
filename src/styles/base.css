@@ -219,46 +219,6 @@ section {
 section:not(.arrival) {
   overflow: clip;
 }
-.menu {
-  width: min(410px, 94vw);
-  padding: 4rem 1rem 2rem;
-  margin: auto;
-  max-height: 94dvh;
-  overscroll-behavior: contain;
-  text-align: center;
-  border: 1px solid var(--gold);
-}
-.menu nav {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 3px;
-  font: clamp(1.8rem, 4.7svh, 2.7rem)/1.35 var(--display);
-}
-.menu nav a {
-  min-height: 44px;
-}
-.menu nav a:hover {
-  color: var(--gold);
-}
-.motion-setting {
-  display: flex;
-  justify-content: center;
-  gap: 0.6rem;
-  align-items: center;
-  min-height: 46px;
-  margin-top: 1.25rem;
-  cursor: pointer;
-}
-.motion-setting input {
-  width: 20px;
-  height: 20px;
-  accent-color: var(--gold);
-}
-.menu p {
-  font-size: 0.84rem;
-  color: #eadabe;
-}
 @media (prefers-reduced-motion: no-preference) {
   html[data-navigating]:not([data-motion="reduced"]) {
     scroll-behavior: smooth;

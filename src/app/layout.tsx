@@ -1,11 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { wedding } from "@/config/wedding";
 import "@/styles/base.css";
-import "@/styles/cover.css";
 import "@/styles/chapters.css";
 const { share, theme } = wedding;
 export const viewport: Viewport = {
-  themeColor: theme.night,
+  themeColor: "#fff0cd",
   viewportFit: "cover",
 };
 export const metadata: Metadata = {
@@ -20,7 +19,7 @@ export const metadata: Metadata = {
         url: share.image,
         width: 1200,
         height: 630,
-        alt: "A wedding boat on Lake Pichola",
+        alt: "Two gilded paper cranes over Lake Pichola",
       },
     ],
     url: share.url || undefined,

@@ -3,7 +3,7 @@ const config: NextConfig = {
   devIndicators: false,
   poweredByHeader: false,
   async headers() {
-    return ["/artwork/:path*", "/fonts/:path*", "/audio/:path*"].map(
+    return ["/flight/:path*", "/artwork/:path*", "/fonts/:path*", "/audio/:path*"].map(
       (source) => ({
         source,
         headers: [

@@ -2,19 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { wedding } from "@/config/wedding";
-import { Cross, Lotus } from "./Marks";
-import { useMotion } from "@/motion/useMotion";
-
-const links = [
-  ["arrival", "The wedding"],
-  ["story", "Our story"],
-  ["events", "Celebrations"],
-  ["invitation", "The invitation"],
-  ["gallery", "Gallery"],
-  ["rsvp", "RSVP"],
-];
-
-function Music() {
+export function Music() {
   const player = useRef<HTMLAudioElement>(null);
   const [playing, setPlaying] = useState(false);
   const [error, setError] = useState(false);
@@ -92,69 +80,6 @@ function Music() {
           Music unavailable. Dismiss
         </button>
       )}
-    </>
-  );
-}
-
-export function Controls() {
-  const menu = useRef<HTMLDialogElement>(null);
-  const [reduced, setReduced] = useState(wedding.motion === "reduced");
-  useMotion(reduced);
-  return (
-    <>
-      <a className="monogram" href="#arrival">
-        <span>{wedding.monogram[0]}</span>
-        <span>{wedding.monogram[1]}</span>
-        <span className="destination"> — Back to the beginning</span>
-      </a>
-      <div className="switches">
-        {wedding.music && <Music />}
-        <button
-          className="icon-btn"
-          onClick={() => menu.current?.showModal()}
-          aria-label="Open menu"
-          aria-haspopup="dialog"
-        >
-          <svg
-            width="23"
-            height="21"
-            viewBox="0 0 23 21"
-            stroke="currentColor"
-            strokeWidth="1.4"
-            aria-hidden="true"
-          >
-            <path d="M1 5h21M1 11h21M1 17h21" />
-          </svg>
-        </button>
-      </div>
-      <dialog className="menu" aria-label="Invitation menu" ref={menu}>
-        <button
-          className="icon-btn dismiss"
-          onClick={() => menu.current?.close()}
-          aria-label="Close menu"
-        >
-          <Cross />
-        </button>
-        <Lotus />
-        <nav>
-          {links
-            .filter(([id]) => id !== "gallery" || wedding.gallery.length > 0)
-            .map(([id, title]) => (
-              <a key={id} href={"#" + id} onClick={() => menu.current?.close()}>
-                {title}
-              </a>
-            ))}
-        </nav>
-        <label className="motion-setting">
-          <input
-            type="checkbox"
-            checked={reduced}
-            onChange={(e) => setReduced(e.target.checked)}
-          />{" "}
-          Reduce motion
-        </label>
-        <p>Device motion preferences also apply.</p>
-      </dialog>
     </>
   );
 }

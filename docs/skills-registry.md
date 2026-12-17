@@ -1,3 +1,5 @@
+For Phoenix consult [the V2 assessment](v2-skills.md). The following is the archived V1 registry.
+
 # Skill and implementation reference registry
 
 The links below pin the actual source trees inspected for *The night crossing*. Open the linked `SKILL.md` or the named file in its directory when its trigger applies. The design brief, accessibility needs and project constraints govern the result. The invitation can be built and maintained without installing a skill manager.

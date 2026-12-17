@@ -1,0 +1,47 @@
+{
+  "engine": "160.0.8195.19",
+  "conditions": "Local Chromium, 390 by 844 CSS pixels, touch, no video capture, no throttling. Frame callbacks only while in transit. Bytes exclude HTML.",
+  "initial": {
+    "scripts": 154639,
+    "images": 137152,
+    "fonts": 55940,
+    "bodyBytes": 354139
+  },
+  "moves": [
+    {
+      "tier": "B",
+      "frames": 160,
+      "median": 16.699999999999818,
+      "p95": 16.799999999999727,
+      "fps": 56.47324579980236
+    },
+    {
+      "tier": "B",
+      "frames": 101,
+      "median": 16.699999999999818,
+      "p95": 16.800000000000182,
+      "fps": 55.59837058240668
+    },
+    {
+      "tier": "B",
+      "frames": 105,
+      "median": 16.699999999999818,
+      "p95": 16.799999999999272,
+      "fps": 57.79710464028184
+    },
+    {
+      "tier": "B",
+      "frames": 108,
+      "median": 16.69999999999891,
+      "p95": 16.700000000000728,
+      "fps": 59.45172299900913
+    },
+    {
+      "tier": "C",
+      "frames": 106,
+      "median": 16.69999999999891,
+      "p95": 16.700000000000728,
+      "fps": 58.35076516569414
+    }
+  ]
+}

@@ -1,23 +1,15 @@
-# The night crossing
+# Making the paper
 
-Five treatments considered before production. Each mark is a design judgment from 1 (weak) to 5 (strong). Culture measures how specifically the material connects to the sample celebration without assigning rites to real people.
+## Asset pipeline
 
-|Treatment|Original|Emotion|Luxury|Motion|Culture|Phone|Feasible|Access & speed|
-|---|---|---|---|---|---|---|---|---|
-|A raga in thread|5|4|4|5|4|4|3|3|
-|The night crossing|5|5|5|5|5|5|4|4|
-|Contact sheet for two|3|5|4|4|3|4|5|5|
-|Shadow theatre|5|4|4|5|4|4|3|3|
-|Jasmine on the press|4|4|5|4|4|5|5|5|
+The production art uses three independently controlled systems. The location is a static original scenic plate with a camera push and separate lighting washes. The cranes and envelope are transparent objects. The thread, sun, petals, lanterns, light and rain are browser geometry. No 3D model, mesh rig, depth map or live physics simulation is implied.
 
-* A raga in thread pairs a line of sung notes with an embroidered path across a loom. Very tactile, but the music must be optional and the textile risks turning into noise.
-* The night crossing follows two passengers over Lake Pichola as the city comes alight. The negative space of the sky carries their names. Reflected points of light mark the route from boat to shore. A miniature painting can hold its own even on a slow device with all motion off.
-* Contact sheet for two reconstructs one day from alternating exposures of two cameras. This needs a photographer's archive to feel personal.
-* Shadow theatre layers pierced paper, backlit screens and moving silhouettes. Intricate occlusion and legibility compete on narrow screens.
-* Jasmine on the press uses impressions on cotton rag paper to reveal a letter between botanical specimens. Elegant in a small space, but offers less scope for changes of scale.
+The two bird silhouettes came from an original transparent 1024 × 1536 OpenAI image generation. We asked for opposite-facing folded cranes of equal size on separate rows with gilded floral printing. Select 1024 × 730 at y = 0 and 757. Preserve the transparent registration area. Export WebP at 640 pixels wide (quality 88) and 384 (82). Compare both sizes against white to catch edge contamination. The tip coordinates are approximately (98.8%, 56.7%) and (1.2%, 57.8%). Both container and inner bank must turn on those coordinates. Recalibrate CSS margins and the thread end when replacing them.
 
-## Selection
+The wide lake plate is 1672 × 941. Its separately composed portrait companion retains the negative space, low horizon and flowers. Export the phone edition at 780 pixels wide (76) and wide at source width (84). The CSS uses the full composition at the cost of some stretching between ratios. The red foil envelope is another isolated image, 600 pixels wide (85). It is placed behind a separate interactive target. Finished assets live in public/flight. Raw generation sheets remain outside the repository. Avoid fetching artwork or fonts from an external service.
 
-The night crossing gives the guest a specific memory to carry away. In an Indian lake city at blue hour a small boat crosses an expanse of still water. The costliest element should be a single, memorable painting. The gesture is a point of gold light extending into a line, like its reflection in a wake. Reprise it in the open sky, in the transitions between memories and in the closing signature. Give the painting room. Avoid a second frame around the scenery, a simulated app toolbar, countdown tiles and an opening loading screen.
+The returning window uses the three sample story paintings under public/artwork. The first one stays underneath the next two, so when the horizon descends the same two cups return before the proposal. Supply licensed square images with central subjects. Check masks at half progress as well as full.
 
-This is a fictional illustrated edition, including the people, families, dates and itinerary. It implies no family history or universal ceremony order. Confirm language, venues, imagery and customs with the hosts before sending.
+Use TEST_URL=http://localhost:3000 node tests/social.mjs on the sample to render a 1200 × 630 sharing image. It includes the names and date. Do not run this against a private edition in a public checkout.
+
+[Ten alternatives](v2-concepts.md) · [Selection and blocking](v2-storyboard.md) · [Research](v2-creative-research.md) · [Review](quality-audit.md)

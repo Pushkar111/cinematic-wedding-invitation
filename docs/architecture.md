@@ -1,16 +1,16 @@
-# Architecture
+# Phoenix application
 
-Next.js App Router prerenders the invitation and a calendar route at build time. See the [server boundary](https://nextjs.org/docs/app/getting-started/server-and-client-components), [Next.js testing guide](https://nextjs.org/docs/app/guides/testing/playwright) and [iCalendar specification](https://www.rfc-editor.org/rfc/rfc5545). Versions are exact in package.json and transitive versions in package-lock.json. Node 24 is the CI runtime. TypeScript runs in strict mode. ESLint 9 keeps the Next plugin set compatible.
+Next.js App Router, React, strict TypeScript, local CSS, Zod and a single requestAnimationFrame transport. The production build pre-renders /, /details and /calendar.ics. There is no guest database in this project.
 
-## Boundaries
+- src/config/wedding.ts is public sample content. The two editions share this file byte for byte. The film uses the story order, the instant, city, names, music and event links. The guest book uses the same source for all itinerary data.
+- src/components/Flight.tsx owns the interactive stage and accessible controls. Paper.tsx contains separate art layers. Music.tsx handles consent, failures and hidden-tab pauses.
+- src/motion/useFlight.ts owns the state machine, capability tiers, pointer capture, preference changes, old hashes and cleanup. paint.ts maps a continuous position to the world. An index on the browser history entry carries a resting pose for back navigation when retained. No guest content is stored.
+- src/app/details/page.tsx builds all event entries with stable IDs. The clock, tools, gallery and Response progressively enhance it. It loads independently from the initial flight. Links disable route prefetching so a guest can choose when to download it.
+- src/lib/calendar.ts builds the multi-event ICS. Calendar, maps, readable schedule, letter, memories and gallery file links remain ordinary HTML. Without JS guests get reply instructions. Zod and the optional receiving service handle the interactive form. See [customization](content-customization.md).
+- Playwright in tests covers both routes. The social, capture and performance scripts write sample evidence. Never run a capture using guest records. CI includes a separate intercepted configuration for server acknowledgement.
 
-- `src/config/wedding.ts` is the single public content model. It travels to the browser, including values compiled from public environment variables. An edit requires a rebuild. The server sets metadata, language, CSS theme variables and a noindex directive. Noindex does not provide privacy.
-- `src/app/page.tsx` composes a semantic document. Arrival, story, family letter and sign-off use server markup. Native anchors support scrolling, back navigation and direct links. No intro gate intercepts input.
-- Client components supply the event switcher, native dialogs, touch handling, calendar sharing, clock, music and reply form. Each owns its own state. When scripting is disabled, CSS shows every event, direct gallery links remain links and a noscript message explains how to reply. Timezone-aware displays use Intl. Calendar generation escapes reserved characters, folds at 75 UTF-8 octets and converts instants to UTC. IDs depend on the two names and stable event IDs.
-- `src/motion/useMotion.ts` owns animation setup and teardown. [Motion rules](motion-system.md) cover enhancement boundaries. Bespoke CSS defines responsive layouts and interaction states. No CSS utility runtime or extra scroll engine is needed.
-- Images are compressed WebP exports with intrinsic dimensions. A native picture element chooses one of three compositions. The narrow composition has two resolutions. Galleries and ceremony art are lazy, with optional low-priority warming near the programme. Static file responses cache for a day with background revalidation for a week. Change filenames for immediate asset updates.
-- The form loads Zod on demand. It keeps a reply in memory until edited or the page is left. A configured service owns authentication, retention, validation, idempotency and rate limits. See [customization](content-customization.md). There is no database, analytics SDK, storage of guest details or embedded third-party map.
+## Rendering choices
 
-## Working limits
+A pointer can stop on a fraction of a second and move backwards. A short numeric evaluator gives both direct manipulation and deterministic reduced poses without a second playhead. Removed the old GSAP trigger network. Three/Fiber, Theatre, Rive, Lottie, Lenis, custom fragment shaders and video were evaluated in [the revision registry](v2-skills.md). The camera never needs the back of the paper. A bounded set of clipped images and vectors supplies the depth cues without model or video decoding, shader compilation, GPU targets or a global scroll owner. There is no WebGL context to recover.
 
-The invitation is intended for a root-domain deployment. Test any base-path or reverse-proxy changes with absolute asset paths and calendar downloads. Static rendering assumes the sample configuration is valid. Keep event IDs unique and end times later than start times. The tests exercise real downloads and browser interactions. Recorded clips are evidence, not an additional runtime asset. Source review and the capture workflow are in [skills-registry.md](skills-registry.md) and [quality-audit.md](quality-audit.md).
+For maintenance start with [the review checklist](../.agents/skills/invitation-review/SKILL.md). The V1 route, files and recordings are preserved at baseline/v1.

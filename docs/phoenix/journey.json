@@ -1,0 +1,30 @@
+{
+  "sample": "Chromium at 390 × 844 while recording, from first touch to the final pose, including pauses",
+  "frames": 1306,
+  "medianMs": 16.69999999999891,
+  "p95Ms": 16.799999999999272,
+  "meanFps": 58.91959685641805,
+  "transitionsOnly": {
+    "frames": 512,
+    "medianMs": 16.69999999999891,
+    "p95Ms": 16.799999999999272,
+    "meanFps": 57.31685473759626
+  },
+  "finalTier": "B",
+  "eventTimingsMs": [
+    16,
+    64,
+    40,
+    40,
+    40,
+    48,
+    48,
+    48,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40
+  ]
+}

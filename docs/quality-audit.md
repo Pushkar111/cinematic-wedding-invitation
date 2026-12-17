@@ -1,62 +1,40 @@
-# Review of The Night Crossing
+# Phoenix review
 
-The reviewed application revision is `3d0e20d`. All checks use fictional sample data. The production page and the downloadable calendar were prerendered. Lint, strict type checking and the production build passed with Node 24.22.3. A runtime dependency audit reported zero known vulnerabilities on this installation. The CI workflow is configured and its YAML was parsed locally. GitHub Actions has not run.
+Application and test revision 677cff4. Same sample configuration as the launch edition at 2010cb45. All captures use simulated guest actions with no external submissions.
 
-## What was seen
+[Side-by-side recording](phoenix/comparison.mp4) · [Mobile comparison](phoenix/comparison.jpg) · [Desktop comparison](phoenix/desktop-comparison.jpg) · [Original journey](evidence/journey.webm) · [New journey](phoenix/journey.webm) · [First edition audit](v1-audit.md)
 
-[320 × 568](evidence/arrival-320.jpg) · [375 × 667](evidence/arrival-375.jpg) · [390 × 844](evidence/arrival-390.jpg) · [430 × 932](evidence/arrival-430.jpg) · [768 × 1024](evidence/arrival-768.jpg) · [1440 × 900](evidence/arrival-1440.jpg) · [1920 × 1080](evidence/arrival-1920.jpg)
+## What changed for a guest
 
-The [30-second journey](evidence/journey.webm) starts with the opening and scrolls through the closing swans. It includes the four occasion choices and gallery navigation. Chromium recorded a 390 × 844 touch-emulated viewport with the player off. Scripted scroll progress was used to make the capture reproducible. The site itself uses native scrolling.
+| Moment      | V1                                | V2                                                                                                                                             |
+| ----------- | --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| Opening     | Night boat, click to leave        | Two independent folded cranes on a shared dial                                                                                                 |
+| First touch | Scrolls to an arch                | The second crane answers the first. The contact point becomes the opening through which both appear to travel.                                 |
+| Story       | Three vertically repeated layouts | A single aperture, changing light, a sunset that recedes into the original café window and then the proposal                                   |
+| Schedule    | Switch four tabs one at a time    | See four local times on one lantern trail, then open the corresponding map and address. The full schedule is always available from the corner. |
+| Finale      | Swan roundel after a form         | The reunited pair carries a sealed letter. The seal and RSVP both open the response.                                                           |
 
-[Entrance](evidence/entrance.jpg) · [Crossing](evidence/crossing.jpg) · [First memory](evidence/story.jpg) · [Mehendi](evidence/celebrations.jpg) · [Ceremony](evidence/wedding.jpg) · [Letter](evidence/invitation.jpg) · [Album](evidence/gallery.jpg) · [Viewer](evidence/viewer.jpg) · [Reply](evidence/rsvp.jpg) · [Finale](evidence/finale.jpg)
+The main recording follows a real emulated touch drag, the five stops, RSVP, gallery, schedule and invitation tools at 390 × 844. The standalone side-by-side MP4 runs at actual speed. V1 holds on its last frame when the shorter journey ends. The still sheet aligns corresponding moments independent of time. The sample countdown naturally changes between runs.
 
-## Iterations
+## Review and revision
 
-1. An independent design pass found an ambiguous handwritten ampersand, light points crossing letters, and figures stretched across the tablet canvas. The revision uses an italic serif ampersand, confines light to the outer sky, introduces a dedicated square painting and keeps the skip control inside a short landscape viewport.
-2. A chapter review found that switching events could wipe an unloaded image. Alternate images now warm near the schedule unless data saving is requested. The wipe begins after image load. The ceremony map, time and venue are repeated in the letter. The album now has its own four images. The first arch uses a drawn SVG line, and a new roundel spacing rule protects the closing illustration.
-3. The first production audit found low contrast in partially revealed text and a monogram whose accessible name differed from its initials. Text now retains at least 76% opacity during the name entrance and 80% during story reveals. The monogram link gets its name from the actual letters plus a visually hidden destination. A second pass removed a premature scroll on direct links and gave the finale a full screen. The recording verified the updated frames.
-4. When a media request failed, Firefox and WebKit could keep the audio element in a playing state. Explicit error handling and reloading the failed track restored one-tap retry. The browser test checks that playback time advances.
+Six independent agent reviews used rendered browser frames. [Draft observations](v2-reviews.md) refer to successive drafts. No guest study or external awards jury was involved.
 
-## Functional and accessibility evidence
+1. **Gesture and composition.** The contact prototype missed at the tips. The first production version met correctly but when both scaled down, the jade bird left the phone screen. The graphics and phone reviewers isolated the mismatch. Moved both transform origins to measured beak coordinates, redrew the thread loops, and replaced a flat vector heart envelope with a separately cut gilded envelope. Retested 320 and 390. See [first contact](phoenix/contact.jpg) and [finale](phoenix/finale.jpg).
+2. **Narrative and reply.** The creative and motion reviews found successive edge-on flips exposed an empty disc. The walk now rises through the previous image and the first window returns before the hands. Rain eases off, daylight changes with the memory, names hold until contact and the letter itself links to the reply. Replay moves below RSVP. See [walk](phoenix/transition-2.jpg) and [return](phoenix/transition-3.jpg).
+3. **Clarity and cost.** The accessibility review exposed short-landscape interference, focus order, system-motion ambiguity and clipping under enlarged text. Added a linear large-type layout, programmatic heading focus at the map and letter, a persistent accessible title, explicit system state and the short-screen two-column view. Deferred hidden imagery until interaction. The first extra geometry test caught the tablet and desktop birds reaching the time bounds even after the phone fix. Constrained their size by height as well as width. All three engines passed the rerun.
 
-[Browser results](evidence/browser-results.txt) show **40 passed, 5 skipped, zero failures** on the default production build. Playwright 1.66 exercised Chromium, WebKit and Firefox on Linux. The three endpoint-only tests were inapplicable to the unconfigured build. They passed against an intercepted POST in a separately configured production run. That run exposed the two audio failures fixed above. The other two skips reflect running the axe scan once in Chromium. The default edition sends no form data. No external invitation was sent and no real RSVP server was contacted.
+## Verified on this machine
 
-- Calendar tests validate each event's UTC instant, ID uniqueness, UTF-8 lines and directions. The clock crosses the wedding instant without going negative. Copy denial and native share paths were tested with browser API substitutes.
-- Motion preference changes, skip, direct entry, every event, keyboard gallery controls, horizontal drag, dialog escape and focus return, blocked audio, mobile overflow and short landscape controls passed. Disabled scripting exposes the facts, all maps, calendar and instructions. RSVP checks cover focus on the first error, party changes, an unsent draft, input preservation and confirmed responses.
-- The axe WCAG rules selected in [journey.spec.ts](../tests/journey.spec.ts) reported no violations on the main document, menu, album dialog or sharing sheet with reduced motion. The full-motion Lighthouse accessibility score was 100. The [Hindi](evidence/typography-hi.jpg) and [Gujarati](evidence/typography-gu.jpg) browser typesetting studies substituted the corresponding names, date and cover copy at 320px. Both remained within the viewport. These are layout probes, not full translations. The reply tests also entered both scripts.
-- Local Linux WebKit used separately extracted Debian libraries, and Firefox had a local PulseAudio null sink. Playback time and state were checked. Listening on physical speakers, device screen-reader review, real iOS Safari, Android hardware and messaging webviews remain unverified. Automated scores do not establish WCAG conformance.
+- npm run lint, npm run typecheck and npm run build passed. The build generated static pages for the film, guest book and calendar. GitHub CI configuration is included. No remote CI run is claimed.
+- Default production server, Chromium, WebKit and Firefox. **61 passed, 5 skipped, 0 failed**. Three skips require the optional endpoint and two avoid running the same axe analysis more than once. A second configured build with NEXT_PUBLIC_RSVP_ENDPOINT=/test-rsvp ran the response suite across the same engines. **6 passed, 3 skipped**. The three skips are draft-only cases tested on the default build. Intercepted 503, unacknowledged and confirmed POST responses. No real server or guest contact.
+- Exercised tentative and committed pulls, keyboard travel, replay, system change during motion, older hashes, image failure, blocked audio and retry, native and fallback sharing, calendar instants, ordered event links, gallery focus and drag, response recovery, 200% root text and the script-free route. Captured openings at [320](phoenix/arrival-320.jpg), [375](phoenix/arrival-375.jpg), [390](phoenix/arrival-390.jpg), [430](phoenix/arrival-430.jpg), [768](phoenix/arrival-768.jpg), [1440](phoenix/arrival-1440.jpg) and [1920](phoenix/arrival-1920.jpg). Also exercised short landscape at 844 × 390.
+- Axe reported zero violations under the selected WCAG A and AA rules for each of six poses, /details and its two dialogs. Review images manually for contrast over textured backgrounds. Automated checks cannot certify WCAG compliance.
+- [Lighthouse 13.8 mobile summary](phoenix/lighthouse.json). One simulated mobile navigation to / on loopback, simulated 4× CPU slowdown. Performance 100 and accessibility 100. LCP 1.36 s, FCP 0.91 s, CLS 0, TBT 68 ms. The recorded interaction durations of 16–64 ms are samples and do not establish field INP.
+- [Unrecorded run](phoenix/frames.json). Initial encoded payload excluding HTML was 346 KiB, including 151 KiB scripts, 134 KiB images, 55 KiB fonts. The five transition averages were 56.5, 55.6, 57.8, 59.5 and 58.4 frame callbacks per second. The last used tier C. [Recorded run](phoenix/journey.json) averaged 57.3 callbacks/s in transitions, median 16.7 ms. These are animation callback intervals, not proof that every frame was presented. The shared machine slowed substantially with multiple competing review browsers. Reproduce frame tests separately.
 
-## Performance
+## Internal judgement and limits
 
-[Raw mobile Lighthouse report](evidence/lighthouse.json) from Lighthouse 13.8.0, production localhost, simulated mobile throttling, 412 × 823 at DPR 1.75. One final run scored **94 performance and 100 accessibility**. Results vary by machine, cache state and connectivity.
+Using the original rubric, our provisional assessment is **90/100**. The paired action makes the opening legible and recognizable (originality 14/15). The return through the cups helps the second half earn its place, though a repeating circular window remains (motion 18/20, story 9/10). Paper and typography cohere better than the original placeholders for the couple (craft 13/15). Touch and keyboard both work, with fewer layers on short landscape (mobile 13/15). The local timings and checks are strong, with real hardware and assistive technology still untested (performance 9/10, accessibility 9/10). Clear runtime and guest boundaries support iteration (architecture 5/5). This falls below the aspirational 95. A real couple's material, guest feedback and physical-device checks would matter more than another decorative pass.
 
-|Measurement|Target|Observed|
-|---|---|---|
-|Largest contentful paint|≤2.5 s|0.92 s. Lighthouse selected “Anaya”, so the number does not measure completion of the full lake painting.|
-|Layout shift|≤0.1|0.000|
-|Interaction to next paint|≤200 ms|No field data. Recorded event entries for scripted actions ranged from 32 to 56 ms.|
-|Frame cadence|Near 60 Hz|805 measured requestAnimationFrame intervals in scripted travel. Mean 60.0 Hz, median and p95 about 16.7 ms.|
-|Total blocking time|Investigate above 200 ms|278 ms. The longest simulated task was about 506 ms in a framework chunk.|
-|Initial JS plus optional motion|165 + 50 KiB|About 152 + 45 KiB including transfer overhead|
-|Critical Latin fonts|60 KiB|About 56 KiB. Including the closing script face, about 94 KiB.|
-|Hero image|215 KiB phone, 360 KiB wide|203 KiB tall, 86 KiB small, 247 KiB square, 345 KiB wide|
-|Additional media|180 KiB per illustration, 500 KiB opt-in audio|Largest chapter WebP about 156 KiB. MP3 about 432 KiB, absent from the initial trace.|
-
-[Frame and event samples](evidence/journey.json) describe the automated local browser. They cannot certify display throughput or real guest INP. The browser's lazy-load lookahead fetched four additional pictures during the lab run, bringing image transfers to about 715 KiB. Lighthouse flags image sizing, cache duration and unused framework code. Smaller variants of the secondary paintings and profiling hydration on a low-end phone are the best remaining opportunities. Before using real images, rerun the audit with the final asset sizes and host.
-
-Reproduce against a running production server with `npm run capture` and `npx lighthouse@13.8.0 http://localhost:3000 --only-categories=performance,accessibility --output=json --output-path=mobile.json --chrome-flags="--headless"`.
-
-## Internal assessment
-
-This is a studio judgment on the sample, not an award or third-party certification. The internal score is **93/100** against the requested 95. The largest remaining uncertainties involve real guest devices and the personal story.
-
-|Criterion|Points|Rationale|
-|---|---:|---|
-|Creative originality|14/15|The glint becomes a drawn arch and the boat returns as a pair of swans. The venue and night palette are familiar wedding subjects.|
-|Cinematic motion|18/20|Readable choreography, reversible scroll and a deliberate quiet letter. The handoff between programme and letter could carry more of the lake motif.|
-|Artistic craftsmanship|15/15|The three separately composed skies, consistent still-life paintings, calligraphic details and matched album give the sample a coherent visual vocabulary.|
-|Emotional storytelling|9/10|Chai and the same window return in the proposal. The real couple's voice remains to be supplied.|
-|Mobile experience|14/15|The entire workflow works at narrow widths with independent touch targets. In-app browser hardware still needs review.|
-|Performance|9/10|The lab targets for LCP, CLS and score were met. Main-thread blocking and field INP remain open.|
-|Accessibility|9/10|Three-engine keyboard and no-script checks plus automated audits. A manual assistive-technology pass remains.|
-|Code architecture|5/5|One typed content model, separable guest interactions, scoped animation cleanup and executable release checks.|
+WebKit on Linux is not a physical iPhone. No physical Android, WhatsApp browser, VoiceOver, TalkBack, field INP, measured peak GPU memory, actual calendar import or third-party delivery is certified. Audio is opt-in and silent in the recordings. The finished film uses cutouts and transformations with illustrated memories, without 3D simulation. The timetables and gallery are sample material. Some utility prompts are English. For a multilingual edition, proof the real copy on the intended handsets.

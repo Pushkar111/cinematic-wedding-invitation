@@ -941,3 +941,40 @@
 .flight[data-large] .console {
   gap: 0.6rem;
 }
+.flight[data-step="0"]:not([data-busy="true"]) .fireflies,
+.flight[data-ending="true"]:not([data-busy="true"]) .fireflies,
+.flight:not([data-step="1"], [data-busy="true"]) .rain {
+  display: none;
+}
+.flight[data-step="0"]:not([data-busy="true"]) .dial svg {
+  animation: sunrise 3s ease-out both;
+}
+@keyframes sunrise {
+  from {
+    opacity: 0.35;
+    transform: rotate(-12deg) scale(0.87);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.flight[data-step="0"]:not([data-busy="true"]) .heading h1 .name {
+  animation: letterpress 1.35s var(--ease) both;
+}
+.flight[data-step="0"] .heading h1 .name:last-child {
+  --entry: 0.12em;
+}
+@keyframes letterpress {
+  from {
+    transform: translateX(var(--entry, -0.12em));
+  }
+  to {
+    transform: none;
+  }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  .flight[data-ending="true"] .stamp {
+    top: 62%;
+  }
+}

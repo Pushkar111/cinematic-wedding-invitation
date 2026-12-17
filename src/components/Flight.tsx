@@ -74,7 +74,7 @@ function Waypoints({ active }: { active: boolean }) {
               strokeWidth="1.4"
             />
           </svg>
-          {wedding.events.map((e) => (
+          {wedding.events.map((e, index) => (
             <Link key={e.id} href={"/details#" + e.id} prefetch={false}>
               <svg
                 viewBox="0 0 44 50"
@@ -85,7 +85,14 @@ function Waypoints({ active }: { active: boolean }) {
                 <path d="M22 0v7M17 43h10M22 44v6M17 7h10L38 22 27 39H17L6 22Z M17 7l-3 15 3 17M27 7l3 15-3 17" />
                 <path
                   fill="#fff0bb"
-                  d="M22 13Q23 21 27 22Q23 24 22 33Q21 24 17 22Q21 21 22 13"
+                  d={
+                    [
+                      "M22 12Q34 21 22 32Q10 21 22 12Z",
+                      "M22 13L27 22L22 31L17 22Z",
+                      "M22 31C8 19 18 14 22 20C26 14 36 19 22 31Z",
+                      "M22 13Q23 21 27 22Q23 24 22 33Q21 24 17 22Q21 21 22 13",
+                    ][index]
+                  }
                 />
               </svg>
               <strong>{e.title}</strong>
@@ -138,7 +145,9 @@ export function Flight() {
             ? labels.events
             : step === 1
               ? "Take the long way"
-              : "Back to the window";
+              : step === 2
+                ? "Back to the window"
+                : "Follow the cranes";
   return (
     <main
       ref={stage}

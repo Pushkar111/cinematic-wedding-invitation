@@ -58,12 +58,13 @@ export function composer(root: HTMLElement, last: number) {
     sky.style.opacity = String(
       0.84 * night * ramp(t, 1, 2) * (1 - ramp(t, 2, 3)),
     );
-    lights.forEach((el, index) => {
-      const opening = ramp(t, last - 1.7 + 0.06 * index, last - 1);
-      const dx = index % 2 === 0 ? 1 : -1,
-        dy = index < 2 ? 1 : -1;
-      el.style.transform = `translate(${dx * (1 - opening) * m * 0.28}px,${dy * (1 - opening) * h * 0.115}px) scale(${opening})`;
-    });
+    if (t >= last - 2)
+      lights.forEach((el, index) => {
+        const opening = ramp(t, last - 1.7 + 0.06 * index, last - 1);
+        const dx = index % 2 === 0 ? 1 : -1,
+          dy = index < 2 ? 1 : -1;
+        el.style.transform = `translate(${dx * (1 - opening) * m * 0.28}px,${dy * (1 - opening) * h * 0.115}px) scale(${opening})`;
+      });
     threadLayer.style.opacity = String(1 - map + 0.9 * letterOpen);
     valley.style.transform = "scale(" + (1 + 0.16 * night + 0.06 * fold) + ")";
     dial.style.transform =
@@ -149,7 +150,7 @@ export function composer(root: HTMLElement, last: number) {
             m * 0.14 * sin(meet * PI) +
             show *
               (0.21 * size * lean + 0.33 * size * turn + orbit * 0.21 * m)) -
-        map * h * 0.015;
+        map * h * 0.009;
       let scale = mix(1, min(0.49, (w * 0.192) / b), bloom) - 0.1 * fold;
       let tilt =
         d *
@@ -159,6 +160,8 @@ export function composer(root: HTMLElement, last: number) {
           map * 0.26);
       dx = mix(dx, 0, letterOpen);
       dy = mix(dy, -h * 0.052, letterOpen);
+      // Leave room for both lines of time information above the crossing.
+      scale = mix(scale, min(scale, (h * 0.105) / b), map);
       scale = mix(scale, 0.57, letterOpen);
       tilt = mix(tilt, 0, letterOpen);
       const px = x + dx,
@@ -182,6 +185,7 @@ export function composer(root: HTMLElement, last: number) {
       const start = x + d * w * 0.56;
       const path = `M ${start} ${y + h * 0.125} C ${tx + d * r * 2} ${ty - r * 0.5},${tx + d * r} ${ty + r * 2.35},${tx - d * r * 0.34} ${ty + r * 1.6} C ${tx - d * r * 1.32} ${ty + r * 1.1},${tx + d * r * 0.85} ${ty + r * 0.91},${tx} ${ty + r * 1.72} S ${tailX - d * r * 1.25} ${tailY + r * 0.37},${tailX} ${tailY}`;
       threads[i].forEach((p, j) => {
+        if (map === 1 && letterOpen === 0) return;
         p.setAttribute("d", path);
         if (j === 2) p.setAttribute("transform", "translate(0 6)");
       });

@@ -32,6 +32,12 @@ export function useFlight(last: number) {
     const { paint, resize } = composer(root, last);
     const media = matchMedia("(prefers-reduced-motion: reduce)");
     let chosen = reducedDefault;
+    try {
+      chosen =
+        sessionStorage.getItem("flight-reduced") === "true" || reducedDefault;
+    } catch {
+      /* Blocked storage is fine. */
+    }
     let position = 0,
       target = 0,
       frame = 0,
@@ -141,9 +147,9 @@ export function useFlight(last: number) {
     document.addEventListener("visibilitychange", visibility);
     window.addEventListener("hashchange", redirect);
     timer = requestAnimationFrame(() => {
+      const saved = Number(history.state?.flightPose);
       updateMotion();
       render(0);
-      const saved = Number(history.state?.flightPose);
       if (Number.isInteger(saved) && saved > 0 && saved <= last) {
         target = saved;
         settle();
@@ -155,6 +161,11 @@ export function useFlight(last: number) {
         },
         toggle: () => {
           chosen = !chosen;
+          try {
+            sessionStorage.setItem("flight-reduced", String(chosen));
+          } catch {
+            /* Motion still changes for this visit. */
+          }
           updateMotion();
         },
       };

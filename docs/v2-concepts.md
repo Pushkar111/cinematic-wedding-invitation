@@ -17,17 +17,17 @@ In each pitch the opening describes the first ten seconds, followed by the guest
 
 Scores out of ten in order of originality, memorability, cinema, interaction, emotion, mobile and engineering. Weighted sum out of 100 uses 25, 20, 15, 15, 10, 10, 5 percent respectively. These are hypotheses, not guest research.
 
-| Experiment | O | M | C | I | E | Phone | Eng | Weighted |
-|---|---|---|---|---|---|---|---|---|
-| 1 | 9 | 10 | 10 | 9 | 10 | 9 | 9 | 94.5 |
-| 2 | 8 | 10 | 10 | 9 | 9 | 9 | 8 | 90.5 |
-| 3 | 9 | 9 | 9 | 10 | 8 | 9 | 9 | 90.5 |
-| 4 | 9 | 8 | 8 | 9 | 8 | 7 | 6 | 82 |
-| 5 | 9 | 8 | 9 | 7 | 10 | 6 | 4 | 80.5 |
-| 6 | 9 | 8 | 6 | 9 | 8 | 6 | 7 | 78.5 |
-| 7 | 9 | 8 | 9 | 9 | 6 | 7 | 5 | 81 |
-| 8 | 8 | 8 | 7 | 9 | 9 | 7 | 8 | 80 |
-| 9 | 8 | 8 | 9 | 8 | 8 | 6 | 6 | 78.5 |
-| 10 | 9 | 8 | 7 | 9 | 9 | 7 | 8 | 82.5 |
+| Experiment | O   | M   | C   | I   | E   | Phone | Eng | Weighted |
+| ---------- | --- | --- | --- | --- | --- | ----- | --- | -------- |
+| 1          | 9   | 10  | 10  | 9   | 10  | 9     | 9   | 94.5     |
+| 2          | 8   | 10  | 10  | 9   | 9   | 9     | 8   | 90.5     |
+| 3          | 9   | 9   | 9   | 10  | 8   | 9     | 9   | 90.5     |
+| 4          | 9   | 8   | 8   | 9   | 8   | 7     | 6   | 82       |
+| 5          | 9   | 8   | 9   | 7   | 10  | 6     | 4   | 80.5     |
+| 6          | 9   | 8   | 6   | 9   | 8   | 6     | 7   | 78.5     |
+| 7          | 9   | 8   | 9   | 9   | 6   | 7     | 5   | 81       |
+| 8          | 8   | 8   | 7   | 9   | 9   | 7     | 8   | 80       |
+| 9          | 8   | 8   | 9   | 8   | 8   | 6     | 6   | 78.5     |
+| 10         | 9   | 8   | 7   | 9   | 9   | 7     | 8   | 82.5     |
 
 Test the first three using the same range, screen size and three poses. Check the moving silhouette, readability of cause and effect, and whether the final pose suggests another action.

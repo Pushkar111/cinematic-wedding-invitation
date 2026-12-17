@@ -1,4 +1,12 @@
-# Phoenix · A crease between us
+# Project Phoenix
+
+## V3.0 · Creative Singularity
+
+Follow the [V3 master specification](docs/PHOENIX_V3_MASTER.md) in full. Its “Begin now” directive takes effect only when the user explicitly activates **Pursue Goal** for V3. Until then, keep V3 on hold.
+
+After activation, preserve V1 and V2 and work on `feat/phoenix-v3-creative-singularity`. Follow §§3–17 for the audit, research, three concepts, at least six individual portrait keyframes, storyboard and browser validation. Build only the 10–15 second interactive prototype at `/v3-lab` with access to V2’s wedding details. Deliver all Phase A evidence in §18, stop and request creative approval. Begin Phase B only after explicit user approval of the direction.
+
+## V2 · A crease between us
 
 Build a single interactive flight with a separate guest book. The guest must be able to find the ceremony, get directions and respond even if they skip every scene. Keep both cranes in view, pivot at their beaks, and give each new beat a physical cause. Judge stills and motion on a phone first. Read DESIGN.md and docs/creative-direction.md for art changes.
 

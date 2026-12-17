@@ -34,9 +34,7 @@ export function GuestTools() {
   );
 
   function open() {
-    const current = new URL(window.location.href);
-    current.hash = "";
-    setUrl(wedding.share.url || current.href);
+    setUrl(wedding.share.url || new URL("/", window.location.href).href);
     setNativeShare(typeof navigator.share === "function");
     setStatus("");
     dialog.current?.showModal();

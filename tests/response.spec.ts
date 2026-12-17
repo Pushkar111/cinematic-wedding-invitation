@@ -10,7 +10,7 @@ const message = "आप दोनों को बधाई!";
 test("the first invalid RSVP field receives focus and explains the problem", async ({
   page,
 }) => {
-  await page.goto("/#rsvp");
+  await page.goto("/details#rsvp");
   const form = page.locator("#rsvp");
   const submit = form.getByRole("button", { name: /Prepare reply|Send RSVP/ });
   await submit.click();
@@ -42,7 +42,7 @@ test("private draft survives an edit, switches from attending to declining and n
   await page.addInitScript(() => {
     Object.defineProperty(navigator, "clipboard", { value: undefined });
   });
-  await page.goto("/#rsvp");
+  await page.goto("/details#rsvp");
   const section = page.locator("#rsvp");
   const name = section.getByRole("textbox", { name: /Your name/ });
   const note = section.getByRole("textbox", { name: /note for the couple/i });
@@ -94,7 +94,7 @@ test("delivery needs confirmation and failed attempts preserve the draft", async
     if (sent.length === 1) return route.fulfill({ status: 503 });
     return route.fulfill({ json: { ok: sent.length > 2 } });
   });
-  await page.goto("/#rsvp");
+  await page.goto("/details#rsvp");
   const section = page.locator("#rsvp");
   const name = section.getByRole("textbox", { name: /Your name/ });
   const note = section.getByRole("textbox", { name: /note for the couple/i });

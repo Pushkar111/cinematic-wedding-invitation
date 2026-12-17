@@ -3,6 +3,29 @@ import { wedding } from "../src/config/wedding";
 
 test.use({ reducedMotion: "reduce" });
 
+test("a direct ceremony link puts directions and section shortcuts in reach", async ({
+  page,
+}) => {
+  const ceremony =
+    wedding.events.find((event) => event.start === wedding.date) ??
+    wedding.events[0];
+  await page.goto("/details#" + ceremony.id);
+  const navigation = page.getByRole("navigation", { name: "Wedding details" });
+  await expect(
+    navigation.getByRole("link", { name: "Back to flight" }),
+  ).toHaveAttribute("href", "/");
+  await expect(
+    page
+      .getByRole("article", { name: ceremony.title, exact: true })
+      .getByRole("link"),
+  ).toBeInViewport();
+  await navigation.getByRole("link", { name: "RSVP" }).click();
+  await expect(page.locator("#rsvp h2")).toBeInViewport();
+  await expect(navigation).toBeInViewport();
+  await navigation.getByRole("link", { name: "Schedule" }).click();
+  await expect(page.locator("#events h2")).toBeInViewport();
+});
+
 test("calendar download includes each ceremony at its actual instant", async ({
   request,
 }) => {
@@ -54,7 +77,7 @@ test("countdown crosses the wedding instant without going negative", async ({
 }) => {
   const target = Date.parse(wedding.date);
   await page.clock.setFixedTime(new Date(target - 93_784_000));
-  await page.goto("/");
+  await page.goto("/details");
   const timer = page.getByRole("timer");
   await timer.scrollIntoViewIfNeeded();
   const format = new Intl.NumberFormat(wedding.language, {
@@ -80,7 +103,7 @@ test("sharing without Web Share includes WhatsApp and manual copy when permissio
       clipboard: { value: undefined },
     });
   });
-  await page.goto("/#rsvp");
+  await page.goto("/details#rsvp");
   const open = page.getByRole("button", {
     name: "Share invitation",
     exact: true,
@@ -134,7 +157,7 @@ test("native share and successful clipboard write deliver the same invitation UR
       },
     });
   });
-  await page.goto("/");
+  await page.goto("/details");
   await page
     .getByRole("button", { name: "Share invitation", exact: true })
     .click();
@@ -142,7 +165,7 @@ test("native share and successful clipboard write deliver the same invitation UR
   await dialog.getByRole("button", { name: "More options" }).click();
   await dialog.getByRole("button", { name: "Copy link" }).click();
   await expect(dialog.getByRole("status")).toContainText("Link copied");
-  const url = wedding.share.url || page.url();
+  const url = wedding.share.url || new URL("/", page.url()).href;
   expect(shared).toEqual([
     { title: wedding.share.title, text: wedding.share.description, url },
   ]);
@@ -154,7 +177,7 @@ test.describe("without scripting", () => {
   test("guests can still find the schedule, maps, calendar and reply instructions", async ({
     page,
   }) => {
-    await page.goto("/");
+    await page.goto("/details");
     const cover = page.getByRole("heading", { level: 1 });
     await expect(cover).toContainText(wedding.bride);
     await expect(cover).toContainText(wedding.groom);

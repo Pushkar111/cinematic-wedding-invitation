@@ -1,0 +1,367 @@
+.guest-book {
+  --paper: #fff2d9;
+  --ink: #083f41;
+  --wine: #b23820;
+  --brass: #966624;
+  --gold: #efc980;
+  --night: var(--ink);
+  --ivory: var(--paper);
+  --gutter: max(5vw, (100vw - 72rem) / 2);
+  --inset: max(
+    var(--gutter),
+    env(safe-area-inset-left),
+    env(safe-area-inset-right)
+  );
+  --bar: calc(3.75rem + env(safe-area-inset-top));
+  color-scheme: light;
+  color: var(--ink);
+  background: var(--paper);
+  overflow-wrap: anywhere;
+  container-type: inline-size;
+}
+
+.guest-book :is(section, article)[id] {
+  scroll-margin-top: var(--bar);
+}
+
+.guest-book .book-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.2vw;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  min-height: var(--bar);
+  padding: env(safe-area-inset-top)
+    max(2.4vw, env(safe-area-inset-right), env(safe-area-inset-left)) 0;
+  color: var(--ivory);
+  background: var(--ink);
+  border-bottom: 3px double var(--gold);
+  font-size: clamp(0.81rem, 3.5vw, 1rem);
+}
+.guest-book .book-nav a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  padding: 0 0.22em;
+  white-space: nowrap;
+}
+.guest-book .book-nav a:first-child {
+  margin-right: auto;
+}
+.guest-book .book-nav svg {
+  width: 1.25em;
+}
+.guest-book .book-nav a:last-child {
+  color: var(--gold);
+  letter-spacing: 0.08em;
+}
+.guest-book .book-nav a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 0.4em;
+}
+@container (width < 20rem) {
+  .guest-book .book-nav {
+    position: static;
+  }
+  .guest-book :is(section, article)[id] {
+    scroll-margin-top: 0;
+  }
+}
+
+.guest-book #invitation {
+  padding: clamp(2rem, 4vw, 4rem) var(--inset);
+}
+.guest-book .paper-pair {
+  display: flex;
+  width: clamp(9rem, 20vw, 13rem);
+  margin-inline: auto;
+}
+.guest-book .paper-pair img {
+  width: 50%;
+  height: auto;
+}
+.guest-book #invitation h1 {
+  display: block;
+  font-size: clamp(2.7rem, 13vw, 6.3rem);
+  margin: 0.2em auto;
+  line-height: 1.2;
+}
+.guest-book h1 .amp {
+  color: var(--wine);
+}
+.guest-book .book-date {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1em;
+  font-size: clamp(0.9rem, 3vw, 1.16rem);
+  letter-spacing: 0.035em;
+  color: var(--wine);
+}
+.guest-book .book-date span {
+  background: var(--brass);
+  width: 0.34em;
+  height: 0.34em;
+  transform: rotate(45deg);
+}
+.guest-book .book-message {
+  max-width: 43ch;
+  margin: 1.25em auto 0.65em;
+  font: clamp(1.35rem, 2.4vw, 1.85rem)/1.35 var(--display);
+  text-wrap: balance;
+}
+.guest-book .book-signature {
+  font: italic clamp(1.25rem, 2.2vw, 1.65rem)/1.35 var(--display);
+  color: var(--wine);
+}
+.guest-book .guest-countdown {
+  --digits: clamp(1.1rem, 4.8vw, 1.5rem);
+  --ivory: var(--ink);
+  --gold: var(--ink);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.2em 0.85em;
+  width: 100%;
+  min-height: calc(var(--digits) * 1.35);
+  margin-top: 1.5rem;
+}
+.guest-book .guest-countdown-unit {
+  display: flex;
+  align-items: baseline;
+  font-family: Jost, sans-serif;
+  font-size: clamp(0.76rem, 3.1vw, 0.95rem);
+  text-transform: lowercase;
+  letter-spacing: 0.01em;
+  gap: 0.3em;
+}
+.guest-book .guest-tools {
+  margin-top: 1rem;
+  gap: 0.65rem;
+}
+.guest-book :is(.action, .icon-btn) {
+  transition-property: transform;
+}
+.guest-book dialog[open] {
+  animation-name: book-unfold;
+}
+@keyframes book-unfold {
+  from {
+    transform: translateY(10px) scale(0.985);
+  }
+}
+.guest-book .guest-tools > .action {
+  color: var(--ink);
+  border-color: var(--ink);
+  font-size: clamp(0.875rem, 3.65vw, 1rem);
+  padding: 0.6em clamp(0.55rem, 3vw, 1.6rem);
+  gap: 0.55em;
+  letter-spacing: 0.01em;
+}
+@container (width < 21rem) {
+  .guest-book .guest-tools > .action {
+    gap: 0.3em;
+    padding-inline: 0.45em;
+  }
+  .guest-book .guest-tools > .action svg {
+    width: 1.08em;
+  }
+}
+.guest-book .guest-tools > .action:first-child,
+.guest-book .guest-tools > .action:hover {
+  color: var(--paper);
+  background: var(--ink);
+}
+.guest-book .guest-tools > .action:first-child:hover {
+  background: var(--wine);
+  border-color: var(--wine);
+}
+.guest-book .icon-btn {
+  background: var(--ink);
+  border-color: var(--gold);
+}
+.guest-book .icon-btn:hover {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+.guest-book #events,
+.guest-book #gallery,
+.guest-book #story {
+  padding: clamp(3rem, 5vw, 5.5rem) var(--inset);
+}
+.guest-book #events {
+  margin: 0 var(--inset);
+  padding: clamp(2rem, 4vw, 3.5rem) 0 4rem;
+  border-top: 3px double var(--brass);
+}
+.guest-book h2 {
+  font-size: clamp(2.65rem, 6vw, 4.4rem);
+}
+.guest-book #events h2,
+.guest-book #gallery h2,
+.guest-book #story h2 {
+  margin: 0 0 0.65em;
+}
+.guest-book .book-event {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(20vw, 6rem);
+  align-items: center;
+  gap: 1.1rem;
+  padding: 2rem 0 1rem;
+  border-top: 1px solid #b99459;
+  text-align: left;
+}
+.guest-book .book-event h3 {
+  font-size: clamp(2.35rem, 4vw, 3.25rem);
+  color: var(--wine);
+  margin: 0 0 0.2em;
+}
+.guest-book .book-event time {
+  font-variant-numeric: lining-nums;
+}
+.guest-book .book-stamp {
+  width: 95%;
+  justify-self: center;
+  height: auto;
+  aspect-ratio: 1;
+  padding: 3px;
+  outline: 1px solid var(--brass);
+  border-radius: 50%;
+}
+.guest-book .book-note,
+.guest-book .book-event address {
+  grid-column: 1 / -1;
+  text-wrap: pretty;
+}
+.guest-book .book-note p + p {
+  margin-top: 0.6em;
+}
+.guest-book .book-note span {
+  color: var(--wine);
+  margin-inline-end: 0.4em;
+}
+.guest-book .book-event address {
+  font-style: normal;
+}
+.guest-book .book-event address span {
+  display: block;
+  font: 1.45rem/1.25 var(--display);
+  margin-bottom: 0.15em;
+}
+.guest-book .book-event address a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  min-height: 44px;
+  color: var(--wine);
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+.guest-book .book-event address a:hover {
+  color: var(--ink);
+}
+@media (min-width: 45rem) {
+  .guest-book .book-event {
+    grid-template-columns: 6rem 1fr 1fr;
+    gap: 0.7rem 2.5rem;
+    padding: 2.5rem 0;
+  }
+  .guest-book .book-stamp {
+    grid-area: 1 / 1 / 3;
+  }
+  .guest-book .book-note {
+    grid-column: 2;
+  }
+  .guest-book .book-event address {
+    grid-area: 1 / 3 / 3;
+  }
+}
+@media (min-width: 66rem) {
+  .guest-book .book-event {
+    grid-template-columns: clamp(6rem, 9vw, 8.75rem) 1fr 1.2fr 1fr;
+  }
+  .guest-book .book-stamp {
+    grid-area: 1 / 1;
+  }
+  .guest-book .book-note {
+    grid-column: 3;
+  }
+  .guest-book .book-event address {
+    grid-area: 1 / 4;
+  }
+}
+.guest-book #story {
+  border-block: 3px double var(--brass);
+}
+.guest-book #story > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
+  gap: 2rem 3rem;
+}
+.guest-book #story h3 {
+  font: italic 2rem/1.2 var(--display);
+  margin-bottom: 0.45em;
+}
+.guest-book #story p {
+  text-wrap: pretty;
+  margin-inline: auto;
+  max-width: 44ch;
+}
+.guest-book #gallery .prints {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 2rem);
+}
+.guest-book #gallery .prints a {
+  width: 100%;
+  border-radius: 0;
+  grid-column: auto;
+  padding: 0.24rem;
+  border: 1px solid var(--brass);
+}
+.guest-book #gallery .prints img {
+  transition: transform 0.5s var(--ease);
+}
+.guest-book #gallery .prints a:is(:hover, :focus-visible) img {
+  transform: scale(0.96);
+}
+@media (min-width: 50rem) {
+  .guest-book #gallery .prints {
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  }
+}
+.guest-book #rsvp {
+  border-top: 3px double var(--gold);
+  padding: clamp(2.5rem, 7vw, 5rem) var(--inset)
+    max(4rem, env(safe-area-inset-bottom));
+}
+@media print {
+  .guest-book .book-nav,
+  .guest-book .guest-tools,
+  .guest-book .guest-countdown,
+  .guest-book #story,
+  .guest-book #gallery,
+  .guest-book #rsvp form {
+    display: none;
+  }
+  .guest-book,
+  .guest-book #rsvp {
+    --paper: white;
+    --ivory: var(--ink);
+    --night: white;
+    --gold: var(--wine);
+  }
+  .guest-book .book-event {
+    break-inside: avoid;
+  }
+}
+@media (scripting: none) {
+  .guest-book .guest-countdown {
+    display: none;
+  }
+}

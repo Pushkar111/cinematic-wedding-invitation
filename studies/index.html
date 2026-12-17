@@ -1,0 +1,38 @@
+<!doctype html>
+<meta name="viewport" content="width=device-width">
+<title>Three paper mechanisms</title>
+<style>
+@font-face{font-family:Lake;src:url(../public/fonts/cormorant-garamond.woff2)}
+body{margin:0;background:#042f31;display:grid;place-content:center;height:100dvh}
+main{overflow:hidden;width:min(100vw,52dvh);height:100dvh;position:relative;background:url(../public/flight/lake.webp) center/auto 100%;color:#063a39;perspective:750px}
+h1{text-align:center;font:normal 40px Lake;margin:20vh 0 0}
+img,i{position:absolute;left:50%;top:51%;translate:-50% -50%;width:40%}
+details{position:absolute;bottom:2%;background:#fff5e0;width:100%;text-align:center}
+input,button{display:block;margin:8px auto;width:80%;accent-color:#a43618;padding:6px}
+button{border:0;background:transparent;font:18px Lake;cursor:pointer}
+a{color:#063a39;margin:5px}
+.rim{aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 5px #f5c673,0 0 0 8px #784322,inset 0 0 0 5px #fff8e6;object-fit:cover}
+i{height:24%;width:22%;background:linear-gradient(90deg,#aa3219,#f27136 49%,#cf4924 51%,#842a18);border:1px solid #e8b06b;border-radius:95% 0 80% 20%;transform-origin:50% 100%;translate:-50% -100%}
+</style>
+<main><h1></h1><div></div><details open><summary>Studies</summary><a href="?1">Flight</a><a href="?2">Rim</a><a href="?3">Press</a><input aria-label="Time" type="range" value="0" max="1000"><button>Play or reverse</button></details></main>
+<script>
+const mode=Number(location.search.slice(1))||1,stage=document.querySelector("div"),input=document.querySelector("input");
+document.querySelector('h1').textContent=['','A crease between us','The narrowest door','Everbloom press'][mode]
+function put(src,cls=''){const e=document.createElement(src?'img':'i');if(src)e.src='../public/'+src;e.className=cls;stage.append(e);return e}
+let paint
+if(mode===1){
+ const pair=['jade','poppy'].map(name=>put('flight/'+name+'.webp')), eye=put('artwork/chai.webp','rim')
+ paint=t=>{let k=Math.min(1,t*1.48),u=Math.max(0,(t-.68)/.32)
+ pair.forEach((el,i)=>{let d=i*2-1;el.style.transform='translate('+d*(75-26*k+35*u)+'%,'+(d*(15*(1-k)+32*Math.sin(k*Math.PI))-15*u)+'%) rotate('+d*(1-k)*17+'deg) scale('+(1-.52*u)+')'})
+ eye.style.transform='scale('+u+')'}
+}else if(mode===2){
+ let stills=['chai','vows','lotus'].map(n=>put('artwork/'+n+'.webp','rim'))
+ paint=t=>stills.forEach((el,i)=>el.style.transform='scale('+Math.pow(5,t*2-i)+')')
+}else{
+ const eye=put('artwork/hands.webp','rim'),petals=Array.from({length:14},()=>put())
+ paint=t=>{eye.style.transform='scale('+(.1+t*.8)+')'
+ petals.forEach((p,i)=>p.style.transform='rotate('+(360*i/14+t*120)+'deg) rotateX('+(t*100-68)+'deg) translateY('+(-t*39)+'%) rotate('+(42-40*t)+'deg)')}
+}
+let id;input.oninput=()=>{cancelAnimationFrame(id);paint(input.value/1000)};paint(0)
+document.querySelector('button').onclick=()=>{cancelAnimationFrame(id);let start=performance.now(),a=input.value/1000,b=Number(a<.5);function tick(now){let x=Math.min(1,(now-start)/2400),t=a+(b-a)*(.5-.5*Math.cos(Math.PI*x));paint(t);input.value=1000*t;if(x<1)id=requestAnimationFrame(tick)}id=requestAnimationFrame(tick)}
+</script>

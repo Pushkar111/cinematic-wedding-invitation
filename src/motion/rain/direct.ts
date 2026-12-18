@@ -1,13 +1,16 @@
-import { lens, makeLake, smooth, type Plates } from "./lake";
-import { lights, weather } from "./light";
+import { lens, opening, smooth, type Plates } from "./lake";
+import { makeStage } from "./stage";
+import { pilot, weather } from "./light";
 
 function load(name: string) {
   const plate = new Image();
-  plate.src = "/v3/" + name + ".webp";
+  plate.src =
+    (["diya", "sky"].includes(name) ? "/v3/" : "/v31/") + name + ".webp";
   return plate.decode().then(() => plate);
 }
 
-const duration = 12;
+const duration = 23,
+  arrival = 20.45;
 type Scene = "waiting" | "held" | "crossing" | "end";
 
 export function direct(stage: HTMLElement) {
@@ -46,7 +49,7 @@ export function direct(stage: HTMLElement) {
     height = 1;
   let art: Plates | undefined;
   let optics: ReturnType<typeof lens>;
-  let paint: ReturnType<typeof makeLake> | undefined;
+  const stageFrame = makeStage();
   let samples = 0,
     elapsed = 0;
   const economical = (
@@ -87,12 +90,12 @@ export function direct(stage: HTMLElement) {
     const h = front.height;
     ctx.setTransform(h, 0, 0, h, front.width / 2, 0);
     ctx.clearRect(-data.aspect / 2, 0, data.aspect, 1);
-    if (optics) optics.draw(data);
-    else (paint ??= makeLake(art))(ctx, data);
-    if (!reduced) {
-      weather(ctx, clock, data);
-      lights(ctx, art.diya, data, balanced);
-    }
+    if (shot < 3.8) {
+      if (optics) optics.draw(data);
+      else opening(ctx, art, data);
+      pilot(ctx, art, data, balanced);
+      if (!reduced) weather(ctx, clock, data);
+    } else stageFrame(ctx, art, data, balanced);
     credit.style.opacity = String(1 - smooth(shot / 0.82));
     if (scene === "crossing")
       prompt.style.opacity = String(1 - smooth(shot / 0.8));
@@ -102,7 +105,7 @@ export function direct(stage: HTMLElement) {
       smooth((shot - 4.05) / 0.8) * (1 - smooth((shot - 7.55) / 0.6)),
     );
     if (!ending.hidden)
-      ending.style.opacity = String(smooth((shot - 10.1) / 1.12));
+      ending.style.opacity = String(smooth((shot - arrival) / 1.12));
   }
   function play() {
     if (!request && !paused && !hidden() && !reduced && art && scene !== "end")
@@ -116,7 +119,7 @@ export function direct(stage: HTMLElement) {
     scene = next;
     stage.dataset.scene = next;
     const finished = next === "end";
-    const showing = finished || shot > 10.1;
+    const showing = finished || shot > arrival;
     ending.hidden = !showing;
     again.style.visibility = finished ? "visible" : "hidden";
     touch.hidden = finished || !art;
@@ -173,7 +176,7 @@ export function direct(stage: HTMLElement) {
     if (scene === "waiting") shot = Math.max(0, shot - dt * 2.4);
     if (scene === "crossing") {
       shot = Math.min(duration, shot + dt);
-      if (shot > 10.1 && ending.hidden) {
+      if (shot > arrival && ending.hidden) {
         ending.hidden = false;
         stage.dataset.scene = "arrival";
       }
@@ -347,20 +350,60 @@ export function direct(stage: HTMLElement) {
   };
   if (!ctx) fallback();
   else
-    Promise.all(["rain", "sky", "island", "diya"].map(load))
-      .then(([rain, sky, island, diya]) => {
-        if (signal.signal.aborted) return;
-        art = { rain, sky, island, diya };
-        if (
-          !economical &&
-          !media.matches &&
-          document.documentElement.dataset.motion !== "reduced"
-        )
-          optics = lens(back, art);
-        if (!optics) back.remove();
-        preference();
-        stage.dataset.ready = "true";
-      })
+    Promise.all(
+      [
+        "sky",
+        "lake",
+        "diya",
+        "pair",
+        "tree",
+        "bougainvillea",
+        "lamp",
+        "organza",
+        "court",
+        "gate",
+        "tea",
+      ].map(load),
+    )
+      .then(
+        ([
+          sky,
+          lake,
+          diya,
+          pair,
+          tree,
+          bougainvillea,
+          lamp,
+          organza,
+          court,
+          gate,
+          tea,
+        ]) => {
+          if (signal.signal.aborted) return;
+          art = {
+            sky,
+            lake,
+            diya,
+            pair,
+            tree,
+            bougainvillea,
+            lamp,
+            organza,
+            court,
+            gate,
+            tea,
+          };
+          if (
+            !economical &&
+            !media.matches &&
+            document.documentElement.dataset.motion !== "reduced"
+          )
+            optics = lens(back, art);
+          if (!optics) back.remove();
+          preference();
+          stage.dataset.ready = "true";
+        },
+      )
       .catch(fallback);
   return () => {
     signal.abort();

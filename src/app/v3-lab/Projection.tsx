@@ -56,9 +56,9 @@ export function Projection({
         <p>{date}</p>
       </div>
       <p id="drop-note" className="rain-reader">
-        Their first conversation outlasted the rain. Inside one drop, two
-        figures hold hands under a flowering tree. Hold and release, tap, or
-        press Enter to cross the lake.
+        Their first conversation outlasted the rain. Hold and release the last
+        drop, tap, or press Enter. Follow a flame across the lake, past two
+        people holding hands and through a silk veil to a table set with chai.
       </p>
       <button
         type="button"

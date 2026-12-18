@@ -1,7 +1,17 @@
 import { optics } from "./optics";
 
 export type Plates = Record<
-  "rain" | "island" | "sky" | "diya",
+  | "lake"
+  | "tree"
+  | "sky"
+  | "diya"
+  | "tea"
+  | "court"
+  | "lamp"
+  | "gate"
+  | "organza"
+  | "pair"
+  | "bougainvillea",
   HTMLImageElement
 >;
 export type Frame = {
@@ -66,7 +76,7 @@ export function lens(canvas: HTMLCanvasElement, art: Plates) {
     );
     gl.enableVertexAttribArray(0);
     gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-    (["rain", "sky", "island"] as const).forEach((key, i) => {
+    (["sky", "lake"] as const).forEach((key, i) => {
       const texture = gl.createTexture();
       if (!texture) throw Error("Missing surface");
       textures.push(texture);
@@ -102,135 +112,52 @@ export function lens(canvas: HTMLCanvasElement, art: Plates) {
   }
 }
 
-// Cache feathered edges once so the mobile artwork can dissolve into the
-// panoramic horizon on wide windows, even when a GL context has been lost.
-function feather(image: HTMLImageElement, top: boolean) {
-  const canvas = document.createElement("canvas");
-  canvas.width = image.naturalWidth;
-  canvas.height = image.naturalHeight;
-  const c = canvas.getContext("2d");
-  if (!c) return image;
-  c.drawImage(image, 0, 0);
-  c.globalCompositeOperation = "destination-in";
-  const horizontal = c.createLinearGradient(0, 0, canvas.width, 0);
-  horizontal.addColorStop(0, "transparent");
-  horizontal.addColorStop(0.118, "black");
-  horizontal.addColorStop(0.882, "black");
-  horizontal.addColorStop(1, "transparent");
-  c.fillStyle = horizontal;
-  c.fillRect(0, 0, canvas.width, canvas.height);
-  if (top) {
-    const sky = c.createLinearGradient(0, 0, 0, canvas.height * 0.14);
-    sky.addColorStop(0, "transparent");
-    sky.addColorStop(1, "black");
-    c.fillStyle = sky;
-    c.fillRect(0, 0, canvas.width, canvas.height);
+export type Paint = CanvasRenderingContext2D;
+export const ease = (start: number, end: number, t: number) =>
+  smooth((t - start) / (end - start));
+export function opening(
+  c: Paint,
+  art: Plates,
+  { aspect, shot, time, steer }: Frame,
+) {
+  const w = Math.max(1.78, aspect),
+    h = ease(0, 1.35, shot),
+    d = ease(1.25, 3.75, shot);
+  c.drawImage(art.sky, -w / 2, 0, w, 1);
+  const r = (0.172 + 0.041 * h + 0.195 * d) / (1 - 0.97 * d),
+    x = steer * 0.019 - 0.34 * d,
+    y = 0.465 + 0.003 * Math.sin(time * 1.46) - 0.023 * h + 0.43 * d;
+  c.save();
+  c.beginPath();
+  c.ellipse(x, y, r, r / (0.986 - 0.13 * h + 0.115 * d), 0, 0, Math.PI * 2);
+  c.clip();
+  const z = 0.4 + 0.6 * d;
+  c.drawImage(art.lake, (-w * z) / 2, 0.5 - 0.075 * d - 0.646 * z, w * z, z);
+  const gradient = c.createRadialGradient(x, y, r * 0.77, x, y, r);
+  gradient.addColorStop(0, "transparent");
+  gradient.addColorStop(0.78, "#04102266");
+  gradient.addColorStop(1, "#eddabeac");
+  c.fillStyle = gradient;
+  c.fillRect(-w, 0, 2 * w, 1);
+  c.strokeStyle = "#edf1f7b0";
+  c.lineWidth = 0.004;
+  c.stroke();
+  c.restore();
+  const wave = ease(2.12, 3.6, shot);
+  if (wave > 0 && wave < 1) {
+    c.save();
+    c.translate(0, 2.25 * wave - 0.62);
+    c.rotate(-0.415);
+    c.beginPath();
+    for (let u = -w; u < w; u += 0.01)
+      c.lineTo(u, 0.032 * Math.sin(u * 15 + time) + 0.023 * Math.sin(29 * u));
+    c.lineWidth = 0.003;
+    c.strokeStyle = "#ffefcd";
+    c.stroke();
+    c.lineTo(w, 3);
+    c.lineTo(-w, 3);
+    c.fillStyle = "#00436157";
+    c.fill();
+    c.restore();
   }
-  return canvas;
-}
-
-export function makeLake(art: Plates) {
-  const rain = feather(art.rain, false),
-    island = feather(art.island, true);
-  return function simpleLake(
-    c: CanvasRenderingContext2D,
-    { aspect, shot, steer, time }: Frame,
-  ) {
-    const passage = smooth((shot - 1.25) / 2.45),
-      hold = smooth(shot / 1.35);
-    const approach = smooth((shot - 2.8) / 8);
-    const bank = Math.sin(approach * 6.28) * Math.sin(approach * 3.14);
-    const crest =
-      smooth((shot - 1.68) / 1.25) * (1 - smooth((shot - 2.93) / 1.49));
-    const size =
-      (0.35 + 0.195 * passage) / (1 - 0.68 * approach) / (1 - 0.56 * crest);
-    const w = Math.max(1.78, aspect);
-    const horizon =
-      0.53 - 0.08 * passage + 0.148 * approach + 0.028 * bank - 0.148 * crest;
-    c.drawImage(art.sky, -w / 2, 0, w, 1.046);
-    c.save();
-    if (passage < 1) {
-      const s = 1 + hold * 0.18 + passage * 0.8;
-      c.drawImage(rain, -s * 0.23685, 0.465 * (1 - s), s * 0.4737, s);
-      if (shot === 0) {
-        c.restore();
-        return;
-      }
-      c.beginPath();
-      c.ellipse(
-        steer * 0.016,
-        0.465,
-        0.156 * s + passage * aspect,
-        0.156 * s + passage * 0.62,
-        0,
-        0,
-        Math.PI * 2,
-      );
-      c.clip();
-      c.globalAlpha = smooth(shot);
-    }
-    c.save();
-    c.translate(steer * 0.048 + 0.023 * bank, horizon);
-    c.rotate(0.049 * bank + 0.016 * steer);
-    // Register both shores, extending the last water line below the matte.
-    c.drawImage(art.sky, -w * 0.65, -0.764, w * 1.3, 1.04);
-    c.drawImage(
-      art.sky,
-      0,
-      650,
-      art.sky.naturalWidth,
-      50,
-      -w * 0.65,
-      0.275,
-      w * 1.3,
-      0.62,
-    );
-    c.scale(size, size);
-    c.drawImage(island, -0.917, -0.702, 1.777, 1);
-    for (
-      let row = 0;
-      row < 31 && horizon + (0.297 + row * 0.036) * size < 1.05;
-      row++
-    ) {
-      c.drawImage(
-        island,
-        0,
-        810 + 76 * Math.sin(row * 0.5),
-        1672,
-        32,
-        -0.917 + 0.006 * Math.sin(row + time * 3),
-        0.297 + row * 0.036,
-        1.777,
-        0.038,
-      );
-    }
-    c.restore();
-    if (crest) {
-      c.translate(0, 1.89 * smooth((shot - 1.9) / 2.1) - 0.38);
-      c.rotate(-0.415);
-      const film = c.createLinearGradient(0, -0.04, 0, 0.2);
-      film.addColorStop(0, "#bcffff9c");
-      film.addColorStop(0.4, "#51acd55e");
-      film.addColorStop(1, "#002a4999");
-      c.beginPath();
-      for (let x = -w; x <= w; x += 0.012) {
-        const surface =
-          0.043 * Math.sin(13 * x + shot * 3) +
-          0.011 * Math.cos(23 * x - shot * 4);
-        c.lineTo(x, surface);
-      }
-      c.globalAlpha = crest;
-      c.strokeStyle = "#f3feff";
-      c.shadowColor = "#bde9ff";
-      c.shadowBlur = 14;
-      c.lineWidth = 0.004;
-      c.stroke();
-      c.shadowBlur = 0;
-      c.lineTo(w, 3);
-      c.lineTo(-w, 3);
-      c.fillStyle = film;
-      c.fill();
-    }
-    c.restore();
-  };
 }

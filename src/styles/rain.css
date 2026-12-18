@@ -26,9 +26,7 @@
   pointer-events: none;
 }
 .rain-poster {
-  background:
-    url(/v3/rain.webp) center/auto 100% no-repeat,
-    url(/v3/sky.webp) center/cover;
+  background: url(/v3/sky.webp) center/cover;
   mask-image: linear-gradient(
     to right,
     transparent,

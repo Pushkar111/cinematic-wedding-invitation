@@ -1,4 +1,4 @@
-import { smooth, type Frame } from "./lake";
+import { smooth, ease, type Frame, type Paint, type Plates } from "./lake";
 
 export function weather(
   c: CanvasRenderingContext2D,
@@ -42,82 +42,188 @@ export function weather(
   c.restore();
 }
 
-// Project two staggered lines of floating oil lamps from far to near.
-// z is the remaining distance to each lamp after the camera's approach.
-export function lights(
-  c: CanvasRenderingContext2D,
-  lamp: HTMLImageElement,
-  { shot, time, steer, aspect }: Frame,
+// Premultiplied soft light centred on a physical emitter.
+export function pool(
+  c: Paint,
+  x: number,
+  y: number,
+  r: number,
+  strength: number,
+  shape = 1,
+  shade = false,
+) {
+  c.save();
+  c.translate(x, y);
+  c.scale(r, r * shape);
+  c.globalAlpha *= Math.min(1, Math.max(0, strength));
+  const glow = c.createRadialGradient(0, 0, 0, 0, 0, 1);
+  if (!shade) c.globalCompositeOperation = "screen";
+  glow.addColorStop(0, shade ? "#140b07" : "#fff1b8");
+  glow.addColorStop(0.29, shade ? "#100c08b0" : "#ff882965");
+  glow.addColorStop(1, shade ? "#11080100" : "#ff5a0800");
+  c.fillStyle = glow;
+  c.fillRect(-1, -1, 2, 2);
+  c.restore();
+}
+
+const sin = Math.sin;
+export function flame(c: Paint, x: number, y: number, w: number, t: number) {
+  const drift = 0.014 * sin(t * 9) + 0.008 * sin(t * 21);
+  pool(c, x + w * drift, y, w * 0.49, 0.52 + drift * 5);
+  c.save();
+  c.translate(x, y);
+  c.scale(w, w);
+  c.fillStyle = "#fffad8";
+  c.beginPath();
+  c.ellipse(
+    drift,
+    -0.012,
+    0.013,
+    0.058 + drift * 0.7,
+    drift * 9,
+    0,
+    Math.PI * 2,
+  );
+  c.fill();
+  c.restore();
+}
+
+function diya(
+  c: Paint,
+  a: Plates,
+  x: number,
+  y: number,
+  w: number,
+  t: number,
   balanced: boolean,
 ) {
-  const a = smooth((shot - 2.8) / 8),
-    bank = Math.sin(a * 6.28) * Math.sin(a * 3.14);
-  const y = 0.45 + 0.148 * a + 0.028 * bank;
-  const move = 0.68 * a;
-  const fade = smooth((shot - 3.32) / 1.15);
-  if (!fade) return;
+  const bob = sin(t * 2.2) + 0.47 * sin(t * 3.04);
   c.save();
-  c.translate(0.023 * bank + steer * 0.048, y);
-  c.rotate(0.049 * bank + 0.016 * steer);
-  for (let i = 29; i >= 0; i--) {
-    const z = 0.077 + i * 0.028 - move;
-    if (z < 0.027) continue;
-    const x =
-      ((i % 2 ? 1 : -1) * (0.038 + 0.04 * (1 + Math.sin(i * 6.12 + 2))) +
-        0.014 * Math.sin(i * 3.75) -
-        0.022 * bank) /
-      z;
-    const w =
-      ((i % 3 == 0 ? 0.019 : 0.025) +
-        0.016 * (0.5 + 0.5 * Math.cos(i * 4.91))) /
-      z;
-    const v = (0.08 + Math.sin(i * 7.8 + time) * 0.001) / z - 0.04 / (1 - move);
-    const h = w / 1.5;
-    if (Math.abs(x) > aspect * 0.55 + w || v > 1 + w) continue;
-    c.globalAlpha = fade;
-    c.save();
-    c.translate(x, v);
-    c.rotate(0.038 * Math.sin(time * 2 + i));
-    c.strokeStyle = "rgba(242,156,70,.42)";
-    c.lineWidth = 0.0007;
+  c.translate(x, y + w * 0.012 * bob);
+  pool(c, 0, 0, w * 0.78, 0.94, 0.14, true);
+  for (let i = 0; i < 3; i++) {
+    const age = (t * 0.53 + i / 3) % 1;
     c.beginPath();
-    c.ellipse(0, 0, w * 0.58, w * 0.078, 0, 0, Math.PI * 2);
-    c.stroke();
-    c.drawImage(lamp, -w * 0.5, -h * 0.91, w, h);
-    c.save();
-    c.scale(1, -1.08);
-    c.globalAlpha = 0.26 * fade;
-    if (!balanced)
-      for (let s = 0; s < 18; s++)
-        c.drawImage(
-          lamp,
-          0,
-          s * 18,
-          512,
-          18,
-          -w * 0.5 + w * 0.09 * Math.sin(s * 2 + time * 4 + i),
-          -h * 0.91 + (h * s * 18) / 341,
-          w,
-          (h * 19) / 341,
-        );
-    c.restore();
-    const fire = c.createRadialGradient(
+    c.ellipse(
+      -w * 0.09 * age,
       0,
-      -h * 0.61,
+      w * (0.37 + age * 0.68),
+      w * (0.05 + 0.13 * age),
       0,
       0,
-      -h * 0.61,
-      w * 0.56,
+      Math.PI * 2,
     );
-    fire.addColorStop(0, "#fffbe8");
-    fire.addColorStop(0.18, "#ff851f9c");
-    fire.addColorStop(0.52, "#ff560c3a");
-    fire.addColorStop(1, "#ff480000");
-    c.fillStyle = fire;
-    c.globalCompositeOperation = "screen";
-    c.globalAlpha = fade * (0.84 + 0.15 * Math.sin(i + time * 6));
-    c.fillRect(-w, -1.6 * w, w * 2, 2 * w);
-    c.restore();
+    c.lineWidth = w * 0.0036;
+    c.strokeStyle = "rgba(253,197,144," + 0.36 * (1 - age) + ")";
+    c.stroke();
+  }
+  c.save();
+  c.scale(1, -1);
+  c.globalAlpha *= 0.26;
+  const rows = w > 0.13 ? (balanced ? 29 : 48) : balanced ? 4 : 9;
+  for (let s = 0; s < rows; s++) {
+    const step = 1 / rows;
+    c.drawImage(
+      a.diya,
+      0,
+      s * step * 341,
+      512,
+      341 * step,
+      w *
+        (-0.5 +
+          0.015 * sin(43 * s * step + 3.8 * t) +
+          0.009 * sin(102 * s * step - 2.2 * t)),
+      w * (-0.42 + 0.49 * s * step),
+      w,
+      w * 0.505 * step,
+    );
   }
   c.restore();
+  pool(c, 0, w * 0.016, w * 0.5, 0.9, 0.093, true);
+  c.rotate(0.044 * bob);
+  c.drawImage(a.diya, -w * 0.5, -w * 0.61, w, w * 0.666);
+  flame(c, 0, -w * 0.431, w, t);
+  c.restore();
+}
+export function pilot(c: Paint, a: Plates, f: Frame, balanced: boolean) {
+  const h = ease(0, 1.35, f.shot),
+    push = ease(1.31, 3.42, f.shot),
+    fall = ease(2.56, 3.77, f.shot);
+  const w = 0.196 + h * 0.041 + 0.305 * push + 0.48 * fall;
+  c.save();
+  c.beginPath();
+  c.ellipse(
+    0.019 * f.steer,
+    0.465,
+    0.162 + h * 0.042 + push,
+    0.168 + h * 0.075 + push,
+    0,
+    0,
+    Math.PI * 2,
+  );
+  c.clip();
+  if (f.shot > 2.84) {
+    c.save();
+    c.globalAlpha = ease(2.84, 3.52, f.shot);
+    const u = ease(2.83, 4.46, f.shot);
+    diya(
+      c,
+      a,
+      0.066 + 0.102 * u,
+      0.487 + 0.091 * u,
+      0.019 + 0.042 * u,
+      f.time + 2,
+      balanced,
+    );
+    c.restore();
+  }
+  const x = f.steer * 0.014 - 0.065 * push - 0.26 * fall;
+  const y = 0.518 - 0.009 * h + 0.205 * push + 1.18 * fall;
+  diya(c, a, x, y, w, f.time, balanced);
+  c.restore();
+}
+
+export function lamps(
+  c: Paint,
+  a: Plates,
+  f: Frame,
+  distance: number,
+  camera: number,
+  axis: number,
+  height: number,
+  balanced: boolean,
+) {
+  // Continue the small light just beyond the meniscus in lake coordinates.
+  const u = ease(2.83, 4.46, f.shot);
+  const v = ease(3.8, 5.93, f.shot);
+  c.save();
+  c.globalAlpha = 1 - v;
+  diya(
+    c,
+    a,
+    0.066 + 0.102 * u + v * 0.64,
+    0.062 + 0.091 * u + v * 0.076,
+    0.019 + 0.042 * u + v * 0.034,
+    f.time + 2,
+    balanced,
+  );
+  c.restore();
+  c.globalAlpha = ease(3.8, 4.22, f.shot);
+  // World-space buoys. Wake, reflection and illumination all use the same foot point.
+  for (let i = 0; i < 26; i++) {
+    const z = distance - 1.42 - i * 0.808;
+    if (z < 0.32) continue;
+    const t = f.time + i * 0.74;
+    const side = i % 2 ? -1 : 1;
+    const px =
+      side * (0.47 + 0.28 * sin(i * 3.64) + 0.29 * sin(i * 4.86)) +
+      0.7 * sin(i * 0.29) +
+      0.043 * sin(t) +
+      0.425 * Math.max(0, i - 18);
+    const x = axis + camera / distance + (px - camera) / z;
+    const y = height / z;
+    const w = (0.278 + 0.07 * sin(i * 1.13)) / z;
+    if (y > 1 + w || Math.abs(x) > f.aspect * 0.55 + w) continue;
+    diya(c, a, x, y, w, t, balanced);
+  }
 }

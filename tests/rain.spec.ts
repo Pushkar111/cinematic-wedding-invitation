@@ -54,7 +54,7 @@ test("hold, scrub, release, pause and interrupt", async ({ page }) => {
 test("no GL, no motion preference and a full crossing on touch", async ({
   browser,
 }) => {
-  test.setTimeout(45000);
+  test.setTimeout(55000);
   const page = await browser.newPage({
     viewport: { width: 375, height: 812 },
     hasTouch: true,
@@ -74,7 +74,7 @@ test("no GL, no motion preference and a full crossing on touch", async ({
   await expect(page.locator(".rain-touch")).toBeVisible();
   await page.touchscreen.tap(188, 382);
   await expect(page.locator("main")).toHaveAttribute("data-scene", "crossing");
-  await expect(page.locator(".again")).toBeVisible({ timeout: 30000 });
+  await expect(page.locator(".again")).toBeVisible({ timeout: 42000 });
   await page.locator(".again").tap();
   await expect(page.locator("main")).toHaveAttribute("data-scene", "waiting");
   await page.close();

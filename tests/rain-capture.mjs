@@ -88,22 +88,22 @@ async function locked(width, height, light = false) {
           "-threads",
           "2",
           "-preset",
-          "fast",
+          "veryfast",
           "-crf",
-          "16",
+          "17",
           "-pix_fmt",
           "yuv420p",
           "-movflags",
           "+faststart",
-          output + "/phoenix-v3.mp4",
+          output + "/phoenix-v31.mp4",
         ],
         { stdio: ["pipe", "inherit", "inherit"] },
       )
     : null;
   const encoded = encoder ? once(encoder, "close") : null;
-  const frames = [27, 65, 108, 181, 261, 420];
+  const frames = [27, 65, 108, 181, 261, 356, 431, 459, 514, 568, 606, 741];
   const fps = 30;
-  for (let i = 0; i <= 14.4 * fps; i++) {
+  for (let i = 0; i <= 25.4 * fps; i++) {
     const frame = (i * 30) / fps;
     if (frame === 30) await touch("Start");
     if (frame >= 54 && frame < 87)
@@ -157,7 +157,7 @@ async function live() {
     await page.waitForTimeout(32);
   }
   await touch("End");
-  await page.locator(".again").waitFor({ state: "visible" });
+  await page.locator(".again").waitFor({ state: "visible", timeout: 45000 });
   await page.waitForTimeout(1350);
   console.log(await page.locator("main").getAttribute("data-tier"));
   await context.close();
@@ -221,7 +221,7 @@ async function metrics() {
   await touch("Start");
   await page.waitForTimeout(850);
   await touch("End");
-  await page.locator(".again").waitFor({ state: "visible" });
+  await page.locator(".again").waitFor({ state: "visible", timeout: 45000 });
   const end = await snapshot();
   const flushed = new Promise((resolve) =>
     cdp.once("Tracing.tracingComplete", resolve),

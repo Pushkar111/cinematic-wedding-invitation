@@ -1,5 +1,5 @@
 // Run without other tests against a production server.
-// node tests/rain-capture.mjs stills | live | metrics | film
+// node tests/rain-capture.mjs stills | live | metrics | film | seam
 import { chromium } from "playwright";
 import { mkdir, writeFile } from "node:fs/promises";
 import { once } from "node:events";
@@ -24,7 +24,7 @@ async function open(width, height, light = false) {
   });
   const page = await context.newPage();
   const cdp = await context.newCDPSession(page);
-  if (mode === "stills" || mode === "film") {
+  if (mode === "stills" || mode === "film" || mode === "seam") {
     // Drive the real callback queue with an explicit clock only for frame-locked art checks.
     await page.addInitScript((light) => {
       let now = 1000,
@@ -294,8 +294,72 @@ async function metrics() {
   await context.close();
 }
 
+// Verify that the near textile fully hides the change of set. Travel by tap
+// so time since press is exactly the director's narrative time. The loose
+// limits tolerate different Canvas samplers while detecting a gap in the veil.
+async function seam(width, height) {
+  const { page, context } = await open(width, height, true);
+  try {
+    const result = await page.evaluate(() => {
+      window.nextSample(0);
+      document.querySelector(".rain-touch").click();
+      for (let i = 0; i < 73; i++) window.nextSample(200);
+      window.nextSample(59);
+      const canvas = document.querySelector(".rain-layers canvas:last-child");
+      const ctx = canvas.getContext("2d");
+      const read = () =>
+        ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+      const a = read();
+      window.nextSample(2);
+      const b = read();
+      let red = 0,
+        delta = 0,
+        changed = 0;
+      for (let i = 0; i < a.length; i += 4) {
+        if (b[i] > b[i + 1] && b[i] > b[i + 2] && b[i + 3] === 255) red++;
+        const d =
+          Math.abs(a[i] - b[i]) +
+          Math.abs(a[i + 1] - b[i + 1]) +
+          Math.abs(a[i + 2] - b[i + 2]);
+        delta += d;
+        if (d > 96) changed++;
+      }
+      const pixels = a.length / 4;
+      return {
+        redFraction: red / pixels,
+        meanChannelChange: delta / (3 * pixels),
+        largeChanges: changed / pixels,
+      };
+    });
+    const report = { width, height, ...result };
+    console.log(report);
+    if (
+      result.redFraction < 0.95 ||
+      result.meanChannelChange > 4 ||
+      result.largeChanges > 0.02
+    )
+      throw new Error("Inspect the cloth at 14.66 seconds");
+    return report;
+  } finally {
+    await context.close();
+  }
+}
+
 try {
-  if (mode === "stills")
+  if (mode === "seam") {
+    const results = [];
+    for (const size of [
+      [320, 568],
+      [390, 844],
+      [844, 390],
+      [1440, 900],
+    ])
+      results.push(await seam(...size));
+    await writeFile(
+      output + "/seam.json",
+      JSON.stringify(results, null, 2) + "\n",
+    );
+  } else if (mode === "stills")
     for (const args of [
       [320, 568],
       [390, 844],

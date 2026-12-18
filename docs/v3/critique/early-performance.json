@@ -1,0 +1,241 @@
+{
+  "shifts": 0,
+  "tasks": [
+    68,
+    136,
+    51,
+    51,
+    56,
+    52,
+    50,
+    51,
+    53,
+    53,
+    55,
+    51,
+    51,
+    52,
+    54,
+    54,
+    57,
+    60,
+    51,
+    51,
+    50,
+    52,
+    50,
+    57,
+    58,
+    61,
+    58,
+    57,
+    52,
+    54,
+    51,
+    53,
+    55,
+    53,
+    63,
+    52,
+    59,
+    65,
+    67,
+    55,
+    51,
+    52,
+    51,
+    51,
+    56,
+    53,
+    50,
+    55,
+    50,
+    58,
+    51,
+    50,
+    82,
+    63,
+    51,
+    52,
+    58,
+    52,
+    50,
+    59,
+    51,
+    50,
+    52,
+    50,
+    51,
+    72,
+    57,
+    51,
+    53,
+    53,
+    54,
+    53,
+    56,
+    51,
+    51,
+    62,
+    53,
+    80,
+    58,
+    51,
+    65,
+    57,
+    54,
+    50,
+    50,
+    55,
+    50,
+    52,
+    53,
+    50,
+    60,
+    56,
+    51,
+    51,
+    53,
+    51,
+    97,
+    55,
+    50,
+    50
+  ],
+  "events": [
+    [
+      "pointerover",
+      152
+    ],
+    [
+      "pointerenter",
+      152
+    ],
+    [
+      "pointerenter",
+      152
+    ],
+    [
+      "pointerenter",
+      152
+    ],
+    [
+      "pointerenter",
+      152
+    ],
+    [
+      "pointerenter",
+      152
+    ],
+    [
+      "pointerdown",
+      152
+    ],
+    [
+      "touchstart",
+      152
+    ],
+    [
+      "gotpointercapture",
+      128
+    ],
+    [
+      "pointerup",
+      128
+    ],
+    [
+      "lostpointercapture",
+      128
+    ],
+    [
+      "pointerout",
+      128
+    ],
+    [
+      "pointerleave",
+      128
+    ],
+    [
+      "pointerleave",
+      128
+    ],
+    [
+      "pointerleave",
+      128
+    ],
+    [
+      "pointerleave",
+      128
+    ],
+    [
+      "pointerleave",
+      128
+    ],
+    [
+      "touchend",
+      128
+    ],
+    [
+      "mouseover",
+      168
+    ],
+    [
+      "mousedown",
+      168
+    ],
+    [
+      "mouseup",
+      168
+    ],
+    [
+      "click",
+      168
+    ]
+  ],
+  "paints": [
+    100
+  ],
+  "tiers": [
+    "full",
+    "balanced"
+  ],
+  "frames": 329,
+  "seconds": 11.982800000000001,
+  "medianMs": 33.30000000000109,
+  "p95Ms": 66.69999999999982,
+  "over50": 36,
+  "jsBytes": 147808,
+  "imageBytes": 559290,
+  "fontBytes": 55940,
+  "version": "160.0.8195.19",
+  "scriptSeconds": 0.13577499999999998,
+  "mainTaskSeconds": 12.121581,
+  "heapStart": 4030736,
+  "heapEnd": 5817576,
+  "trace": {
+    "RunTask": {
+      "count": 0,
+      "summedMs": 0
+    },
+    "DrawFrame": {
+      "count": 0,
+      "summedMs": 0
+    },
+    "Paint": {
+      "count": 19,
+      "summedMs": 4
+    },
+    "RasterTask": {
+      "count": 361,
+      "summedMs": 85
+    },
+    "FireAnimationFrame": {
+      "count": 699,
+      "summedMs": 147
+    },
+    "CompositeLayers": {
+      "count": 0,
+      "summedMs": 0
+    }
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "shifts": 0,
+  "tasks": [
+    103,
+    81,
+    54,
+    150,
+    61,
+    60,
+    60,
+    58,
+    50,
+    52,
+    64,
+    67
+  ],
+  "events": [
+    [
+      "pointerover",
+      112
+    ],
+    [
+      "pointerenter",
+      112
+    ],
+    [
+      "pointerenter",
+      112
+    ],
+    [
+      "pointerenter",
+      112
+    ],
+    [
+      "pointerenter",
+      112
+    ],
+    [
+      "pointerenter",
+      112
+    ],
+    [
+      "pointerdown",
+      112
+    ],
+    [
+      "touchstart",
+      112
+    ],
+    [
+      "gotpointercapture",
+      88
+    ],
+    [
+      "pointerup",
+      88
+    ],
+    [
+      "lostpointercapture",
+      88
+    ],
+    [
+      "pointerout",
+      88
+    ],
+    [
+      "pointerleave",
+      88
+    ],
+    [
+      "pointerleave",
+      88
+    ],
+    [
+      "pointerleave",
+      88
+    ],
+    [
+      "pointerleave",
+      88
+    ],
+    [
+      "pointerleave",
+      88
+    ],
+    [
+      "touchend",
+      88
+    ],
+    [
+      "mouseover",
+      136
+    ],
+    [
+      "mousedown",
+      136
+    ],
+    [
+      "mouseup",
+      136
+    ],
+    [
+      "click",
+      136
+    ]
+  ],
+  "paints": [
+    100
+  ],
+  "tiers": [
+    "full",
+    "balanced"
+  ],
+  "frames": 566,
+  "seconds": 12.0494,
+  "medianMs": 16.699999999999818,
+  "p95Ms": 49.899999999999636,
+  "over50": 10,
+  "jsBytes": 147864,
+  "imageBytes": 559290,
+  "fontBytes": 55940,
+  "version": "160.0.8195.19",
+  "scriptSeconds": 0.122401,
+  "mainTaskSeconds": 12.026494999999999,
+  "heapStart": 3990016,
+  "heapEnd": 4947448,
+  "trace": {
+    "RunTask": {
+      "count": 0,
+      "summedMs": 0
+    },
+    "DrawFrame": {
+      "count": 0,
+      "summedMs": 0
+    },
+    "Paint": {
+      "count": 20,
+      "summedMs": 1
+    },
+    "RasterTask": {
+      "count": 583,
+      "summedMs": 73
+    },
+    "FireAnimationFrame": {
+      "count": 1174,
+      "summedMs": 136
+    },
+    "CompositeLayers": {
+      "count": 0,
+      "summedMs": 0
+    }
+  }
+}

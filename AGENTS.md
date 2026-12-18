@@ -1,5 +1,9 @@
 # Project Phoenix
 
+## V3.1 · Living Cinema
+
+Keep the Phase A.1 prototype on `feat/phoenix-v3.1-living-cinema` at `/v3-lab`. The 23-second experiment supersedes the Phase A duration only for this lab. Phase A is recoverable at `phoenix-v3-phase-a`. Read [the treatment](docs/a1/treatment.md), [renderer and asset contracts](docs/a1/architecture.md) and [screening evidence](docs/a1/verification.md). Preserve the reversible drop, the hidden cut under the silk, the immediate exit and V2. Check `node tests/rain-capture.mjs seam` on production before recapturing. Stop for creative review. Phase B and public deployment require explicit approval.
+
 ## V3.0 · Creative Singularity
 
 Follow the [V3 master specification](docs/PHOENIX_V3_MASTER.md) in full. Its “Begin now” directive takes effect only when the user explicitly activates **Pursue Goal** for V3. Until then, keep V3 on hold.

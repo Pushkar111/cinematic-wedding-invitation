@@ -1,4 +1,12 @@
-# A crease between us · Phoenix V2
+# The Last Raindrop · Phoenix V3.1
+
+Phase A.1 is a 23-second creative experiment. Start the app as described below, then [open the lab](http://localhost:3000/v3-lab). Hold the drop, pull down and release. A tap or Enter also starts the film. Use the pause control or open Wedding details at any time. Replay returns to the rain. With reduced motion, the opening leads directly to the final still.
+
+[Direction and alternatives](docs/a1/treatment.md) · [Camera and assets](docs/a1/architecture.md) · [Screening report](docs/a1/verification.md) · [Original Phase A](docs/v3/verification.md)
+
+The root route still contains V2. The guest book lives at `/details`. The earlier lab is tagged `phoenix-v3-phase-a`. This branch stops at A.1 review.
+
+## A crease between us · Phoenix V2
 
 Drag either crane towards the other, or use **Bring them together**. When the beaks touch, a paper flower opens onto the lake. Follow the two birds from a rain-washed window to the evening lights. Pick a lantern for an event, or touch the seal to reply. **Wedding details** goes directly to the guest book at any time.
 

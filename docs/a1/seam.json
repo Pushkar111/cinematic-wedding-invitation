@@ -1,0 +1,30 @@
+[
+  {
+    "width": 320,
+    "height": 568,
+    "redFraction": 1,
+    "meanChannelChange": 0.41408083920187794,
+    "largeChanges": 0
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "redFraction": 1,
+    "meanChannelChange": 0.4192348199457204,
+    "largeChanges": 0
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "redFraction": 1,
+    "meanChannelChange": 0.32089561307570785,
+    "largeChanges": 0
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "redFraction": 1,
+    "meanChannelChange": 0.3208513147421995,
+    "largeChanges": 0
+  }
+]
